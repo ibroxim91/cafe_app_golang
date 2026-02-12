@@ -1,0 +1,179 @@
+<div class="container-fluid px-4 mt-4" style="margin-top: 30px !important;">
+
+    <!-- Stollar ro'yxati -->
+    <div class="card" style=" box-shadow: none !important;">
+        <div class="halls-scroll-container mb-2">
+            <div class="d-flex flex-nowrap gap-2 hall-buttons-wrapper">
+                <!-- Zal 1 -->
+                <button class="btn btn-outline-primary hall-btn active flex-shrink-0" onclick="filterByHall('all')">
+                    <i class="fas fa-building me-2"></i>
+                    Barchasi
+                    <!-- <span class="badge bg-primary ms-2">16</span> -->
+                </button>
+
+                <div x-data="{ halls: [] }" x-init=" halls = window.go.main.App.GetHalls() "
+                    class="d-flex flex-nowrap gap-2">
+
+
+
+                    <!-- Zal 2 -->
+                    <template x-for="hall in halls" :key="hall.id" x-if="halls.length > 0">
+                        <button :data-hall="hall.id" class="btn btn-outline-primary hall-btn flex-shrink-0"
+                            @click="filterByHall(hall.id)">
+                            <!-- <i class="fas fa-building me-2"></i> -->
+                            <span x-text="hall.name" class="hall-name-btn" style="font-weight: 100;"></span>
+                            <span class="badge bg-primary ms-2 hall-places-count" :id="`hall-places-count-${hall.id}`"
+                                x-text="hall.places_count"></span>
+                        </button>
+                    </template>
+
+                </div>
+            </div>
+        </div>
+        <!-- <div class="card-header">
+            <h5 class="mb-0">
+                <i class="fas fa-chair me-2"></i>
+                Stollar va buyurtmalar
+            </h5>
+        </div> -->
+        <div class="card-body">
+            <div class="row g-3"
+                x-data="{ places: [], loadPlaces() { this.places = window.go.handlers.PlacesApp.GetPlaces() } }"
+                x-init="loadPlaces()" @reload-places.window="loadPlaces()">
+                <!-- Stol 1 - Aktiv buyurtma -->
+                <template x-for="place in places" :key="place.id" x-if="places.length > 0">
+
+                    <div class="col-sm-4 col-md-3 card-col" :data-hall="place.hall_id">
+                        <a href="#"
+                            @click="loadOrderPage(`${place.id}`, `${place.last_order ? place.last_order.id : null}`)"
+                            style="text-decoration: none;">
+
+                            <div class="card h-100 table-card bg-muted border"
+                                :class="{ 'bg-primary text-white': place.last_order }" :data-hall="place.hall_id">
+                                <div class="card-body text-center p-3">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h5 :class="place.last_order ? 'card-title mb-2 text-white text-bold' : 'card-title mb-2 text-dark text-bold'"
+                                            x-text="place.name"></h5>
+                                        <p :class="place.last_order ? 'text-white small mb-2' : 'text-danger small mb-2'"
+                                            x-show="place.place_price">
+                                            <!-- <i class="fas fa-money-bill"></i> -->
+                                            <span x-text="formatPrice(place?.place_price)"></span>
+                                            <span x-text="place?.place_price_type == 'percentage' ? '%' : 'sum'"></span>
+                                        </p>
+                                    </div>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <p :class="place.last_order ? 'text-white' : 'text-muted'"
+                                            x-text="place?.hall_name"></p>
+                                        <p :class="place.last_order ? 'text-white mb-2' : 'text-dark  mb-2'">
+                                            <i class="fa fa-users"></i>
+                                            <span x-text="place.qty"></span>
+                                            kishi
+                                        </p>
+                                    </div>
+                                    <p :class="place.last_order ? 'text-white small mb-2' : 'text-muted small mb-2'"
+                                        x-show="place?.last_order?.total_summa">
+                                        <i class="fas fa-money-bill-wave me-1"></i> <span
+                                            x-text="formatPrice(place?.last_order?.total_summa)"></span>
+                                    </p>
+                                    <p :class="place.last_order ? 'text-white small mb-2' : 'text-dark small mb-2'"
+                                        x-show="place.last_order?.waiter_id">
+                                        <i class="fas fa-user me-1"></i>
+                                        Offisant: <span x-text="place?.last_order?.waiter_first_name"></span>
+                                        <!-- <span   x-text="place?.last_order?.adder_lastst_name"></span> -->
+                                    </p>
+
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </template>
+
+
+
+
+
+
+            </div>
+        </div>
+    </div>
+
+
+
+</div>
+
+<style>
+    .text-bold {
+        font-weight: 600;
+    }
+
+    .active-order-card {
+        border-width: 3px;
+        background-color: #bdc5d3 !important;
+        border-color: #007bff !important;
+        color: #fff !important;
+    }
+
+    .halls-scroll-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+        /* IE and Edge */
+        width: 100%;
+    }
+
+    .halls-scroll-container::-webkit-scrollbar {
+        display: none;
+        /* Chrome, Safari, Opera */
+    }
+
+    .hall-buttons-wrapper {
+        min-width: min-content;
+        padding: 0.5rem 0;
+    }
+
+    .hall-btn {
+        transition: all 0.3s ease;
+        border-width: 2px;
+        font-weight: 300;
+        min-width: 120px;
+        white-space: nowrap;
+    }
+
+    .hall-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        border-width: 3px;
+    }
+
+    .hall-btn.active {
+        border-width: 3px;
+        font-weight: 600;
+        color: #fff !important;
+    }
+
+    .hall-btn .badge {
+        font-size: 0.75rem;
+        padding: 0.35em 0.65em;
+    }
+
+    .table-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    .table-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    .table-card.border-warning {
+        border-width: 3px !important;
+    }
+
+    .table-card.border-success {
+        border-width: 2px !important;
+    }
+</style>

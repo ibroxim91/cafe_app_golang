@@ -1,0 +1,151 @@
+<style>
+    body {
+        background-color: #f0f2f5;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .block-card {
+        max-width: 500px;
+        width: 90%;
+        border: none;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+        background: white;
+        text-align: center;
+    }
+
+    .card-header-custom {
+        background: #e74c3c;
+        padding: 2rem;
+        color: white;
+    }
+
+    .icon-circle {
+        width: 80px;
+        height: 80px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+
+    .icon-circle i {
+        font-size: 40px;
+    }
+
+    .card-body-custom {
+        padding: 2.5rem;
+    }
+
+    .card-title {
+        color: #2c3e50;
+        font-weight: 700;
+        margin-bottom: 1rem;
+    }
+
+    .card-text {
+        color: #7f8c8d;
+        margin-bottom: 2rem;
+        line-height: 1.6;
+    }
+
+    .contact-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    .contact-item {
+        display: flex;
+        align-items: center;
+        margin-bottom: 1rem;
+        color: #34495e;
+        font-weight: 500;
+    }
+
+    .contact-item:last-child {
+        margin-bottom: 0;
+    }
+
+    .contact-item i {
+        width: 35px;
+        height: 35px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 15px;
+        color: #e74c3c;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-refresh {
+        background: #2c3e50;
+        color: white;
+        padding: 12px 30px;
+        border-radius: 50px;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+
+    .btn-refresh:hover {
+        background: #34495e;
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(44, 62, 80, 0.3);
+        color: white;
+    }
+
+    .btn-refresh:active {
+        transform: translateY(0);
+    }
+
+    a {
+        text-decoration: none;
+        color: #34495e;
+    }
+</style>
+
+
+<div class="block-card">
+    <div class="card-header-custom">
+        <div class="icon-circle">
+            <i class="fas fa-lock"></i>
+        </div>
+    </div>
+    <div class="card-body-custom">
+        <h2 class="card-title">Xizmat vaqtincha to'xtatildi</h2>
+        <h4 id="a" style="color: #e74c3c;"></h4>
+        <p class="card-text">
+            Dasturdan foydalanish muddati tugagan. Davom ettirish uchun to'lovni amalga oshiring va ma'muriyat bilan
+            bog'laning.
+        </p>
+
+        <div class="contact-box">
+            <div class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <span>+998 90 123 45 67</span>
+            </div>
+            <div class="contact-item">
+                <a href="https://t.me/admin_telegram" style="display: inline-flex; align-items: center;">
+                    <i class="fa fa-envelope" aria-hidden="true"></i>
+                    <span>Telegram</span>
+                </a>
+            </div>
+        </div>
+
+        <button class="btn btn-refresh" onclick="reloadCompany()">
+            <i class="fa fa-sign-in me-2"></i> To'lov qilindi
+        </button>
+    </div>
+</div>

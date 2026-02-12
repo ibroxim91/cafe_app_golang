@@ -1,0 +1,351 @@
+<!-- Sahifa sarlavhasi -->
+<div class="page-header" style="padding: 1rem !important; margin-bottom: 5px !important; margin-top:15px;">
+    <div class="container-fluid px-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <!-- <h3 class="page-tit">
+                    <i class="fas fa-building me-2"></i>
+                    Xodimlar boshqaruvi
+                </h3>
+                <p class="page-subtitle"> -->
+                <!-- Xodimlarni boshqarish -->
+                <!-- </p> -->
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-success btn-md" onclick="openAddEmployeeModal()">
+                    <i class="fas fa-plus me-2"></i>
+                    Yangi xodim qo'shish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <input type="hidden" id="user_id" value="{{ user_id }}">
+    <!-- Sahifa ustki qismi -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+
+            <p class="text-muted mb-0">Jami: <span class="badge bg-primary" id="personal-count">8</span> xodim</p>
+        </div>
+
+    </div>
+
+    <!-- Xodimlar grid -->
+    <!-- Xodimlar grid - JavaScript orqali dinamik yuklanadi -->
+    <div class="row g-4">
+        <!-- Xodimlar JavaScript orqali yuklanadi -->
+    </div>
+</div>
+
+<!-- Employee Edit Modal -->
+<div class="modal fade" id="employeeEditModal" tabindex="-1" aria-labelledby="employeeEditModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="employeeEditModalLabel">
+                    <i class="fas fa-user-edit me-2"></i>
+                    Xodim ma'lumotlarini tahrirlash
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="employeeEditForm">
+                    <input type="hidden" id="editEmployeeId">
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editEmployeeFirstName" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Ism
+                                </label>
+                                <input type="text" class="form-control" id="editEmployeeFirstName" placeholder="Ism"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editEmployeeLastName" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Familiya
+                                </label>
+                                <input type="text" class="form-control" id="editEmployeeLastName"
+                                    placeholder="Familiya">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editEmployeeUsername" class="form-label">
+                                    <i class="fas fa-user-tag me-2"></i>Login (username)
+                                </label>
+                                <input type="text" class="form-control" id="editEmployeeUsername" placeholder="Login"
+                                    required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editEmployeePhone" class="form-label">
+                                    <i class="fas fa-phone me-2"></i>Telefon raqami
+                                </label>
+                                <input type="tel" class="form-control" id="editEmployeePhone"
+                                    placeholder="+998 90 123 45 67" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editEmployeeStatus" class="form-label">
+                                    <i class="fas fa-toggle-on me-2"></i>Xodim holati
+                                </label>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" id="editEmployeeStatus" checked>
+                                    <label class="form-check-label" for="editEmployeeStatus">
+                                        <span id="statusLabel">Faol</span>
+                                    </label>
+                                </div>
+                                <div class="form-text">Xodimning ishlash holatini belgilang</div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editEmployeePassword" class="form-label">
+                                    <i class="fas fa-key me-2"></i>Parol
+                                </label>
+                                <input type="password" class="form-control" id="editEmployeePassword"
+                                    placeholder="Parol" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="editEmployeeRole" class="form-label">
+                                    <i class="fas fa-briefcase me-2"></i>Lavozim (rol)
+                                </label>
+                                <select class="form-select" id="editEmployeeRole" required>
+                                    <option value="">Lavozimni tanlang</option>
+                                    <!-- Rollar JS orqali yuklanadi -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+
+
+                <button type="button" id="deleteEmployeeButton" class="btn btn-danger me-auto"
+                    onclick="deleteEmployee()">
+                    <i class="fas fa-user-times me-2"></i>
+                    Xodimni o'chirish
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-primary" onclick="saveEmployeeChanges()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yangi xodim qo'shish modal -->
+<div class="modal fade" id="addEmployeeModal" tabindex="-1" aria-labelledby="addEmployeeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="addEmployeeModalLabel">
+                    <i class="fas fa-user-plus me-2"></i>
+                    Yangi xodim qo'shish
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addEmployeeForm">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="newEmployeeFirstName" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Ism
+                                </label>
+                                <input type="text" class="form-control" id="newEmployeeFirstName" name="first_name"
+                                    placeholder="Ism" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="newEmployeeLastName" class="form-label">
+                                    <i class="fas fa-user me-2"></i>Familiya
+                                </label>
+                                <input type="text" class="form-control" id="newEmployeeLastName" name="last_name"
+                                    placeholder="Familiya">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="newEmployeeUsername" class="form-label">
+                                    <i class="fas fa-user-tag me-2"></i>Login (username)
+                                </label>
+                                <input type="text" class="form-control" id="newEmployeeUsername" name="username"
+                                    placeholder="Login" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="newEmployeePhone" class="form-label">
+                                    <i class="fas fa-phone me-2"></i>Telefon raqami
+                                </label>
+                                <input type="tel" class="form-control" id="newEmployeePhone" name="phone"
+                                    placeholder="+998 90 123 45 67" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="newEmployeePassword" class="form-label">
+                                    <i class="fas fa-key me-2"></i>Parol
+                                </label>
+                                <input type="password" class="form-control" id="newEmployeePassword" name="password"
+                                    placeholder="Parol" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="newEmployeeRole" class="form-label">
+                                    <i class="fas fa-briefcase me-2"></i>Lavozim (rol)
+                                </label>
+                                <select class="form-select" id="newEmployeeRole" name="role_id" required>
+                                    <option value="">Lavozimni tanlang</option>
+                                    <!-- Rollar JS orqali yuklanadi -->
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-success" onclick="addNewEmployee()">
+                    <i class="fas fa-plus me-2"></i>
+                    Qo'shish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<style>
+    .page-header.bg-gradient-primary {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+
+    .employee-card {
+        transition: all 0.3s ease;
+        border: 2px solid #dee2e6;
+        cursor: pointer;
+    }
+
+    .employee-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        border-color: #0d6efd;
+    }
+
+    /* Admin va Kassir cardlari uchun maxsus stillar */
+    .admin-card {
+        border-color: #dc3545;
+        background: linear-gradient(135deg, #fff 0%, #fff5f5 100%);
+    }
+
+    .admin-card:hover {
+        border-color: #dc3545;
+        box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+    }
+
+    .cashier-card {
+        border-color: #0dcaf0;
+        background: linear-gradient(135deg, #fff 0%, #f0fdff 100%);
+    }
+
+    .cashier-card:hover {
+        border-color: #0dcaf0;
+        box-shadow: 0 10px 30px rgba(13, 202, 240, 0.3);
+    }
+
+    /* Modal stillar */
+    .modal-header.bg-primary {
+        background: linear-gradient(135deg, #0d6efd 0%, #0b5ed7 100%) !important;
+    }
+
+    .modal-header.bg-success {
+        background: linear-gradient(135deg, #198754 0%, #146c43 100%) !important;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.25);
+    }
+
+    .badge {
+        font-weight: 500;
+        padding: 0.5em 1em;
+    }
+
+    .employee-card .card-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        min-height: 100px;
+    }
+
+    .employee-card .rounded-circle {
+        transition: transform 0.3s ease;
+    }
+
+    .employee-card:hover .rounded-circle {
+        transform: scale(1.1);
+    }
+
+    /* Switch button stillar */
+    .form-check-input:checked {
+        background-color: #198754;
+        border-color: #198754;
+    }
+
+    .form-check-input:focus {
+        border-color: #198754;
+        box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.25);
+    }
+
+    .form-check-input:not(:checked) {
+        background-color: #dc3545;
+        border-color: #dc3545;
+    }
+
+    .form-check-input:not(:checked):focus {
+        border-color: #dc3545;
+        box-shadow: 0 0 0 0.25rem rgba(220, 53, 69, 0.25);
+    }
+
+    /* Status badge stillar */
+    .position-absolute {
+        z-index: 10;
+    }
+</style>

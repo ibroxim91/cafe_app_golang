@@ -1,0 +1,41 @@
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h3 class="card-title text-center mb-4">Tizimga kirish</h3>
+                    
+                
+                    <div class="alert alert-danger" id="alertBox-login" role="alert">
+                     
+                    </div>
+                 
+                    
+                    <form method="post" action="#">
+                      
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Foydalanuvchi nomi</label>
+                            <input type="text" class="form-control" id="username" name="username" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Parol</label>
+                            <input type="password" class="form-control" id="password" name="password" required>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="button" onclick="login()" id="login-button" class="btn btn-primary">Kirish</button>
+                        </div>
+                    </form>
+                    
+                    <div class="text-center mt-3">
+                        <p class="mb-0">Hisobingiz yo'qmi? <a href="/register">Ro'yxatdan o'ting</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+    

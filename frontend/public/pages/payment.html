@@ -1,0 +1,940 @@
+{% extends "base.html" %}
+
+{% block title %}To'lov sahifasi{% endblock %}
+
+{% block content %}
+
+{% block back %}
+<a class="btn btn-outline-secondary text-white ml-4" id="backButton" style="margin-left: 15px !important;"  
+{%if order.place%}
+                href="/order/{{ order.id }}/place/{{ order.place_id }}" 
+                {%else%}
+                href="/new-order" 
+                {%endif%}
+>
+    <i class="fas fa-arrow-left me-2"></i>
+  Ortga qaytish 
+</a>
+{% endblock %}
+
+<script>
+    let b = document.querySelector('.main-content #backButton')
+    // if button hidden then show it
+    if (b) {
+        b.style.display = 'none';
+    }
+</script>
+
+<div class="container-fluid mt-4">
+    <!-- Sahifa sarlavhasi -->
+    <!-- <div class="row mb-4">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">
+                    <i class="fas fa-credit-card me-2 text-primary"></i>
+                    To'lov sahifasi
+                </h2>
+                <div>
+                    <button class="btn btn-outline-secondary me-2" onclick="history.back()">
+                        <i class="fas fa-arrow-left me-2"></i>
+                        Orqaga
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-print me-2"></i>
+                        Chop etish
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <!-- Asosiy kontent -->
+    <div class="row">
+     
+
+        <!-- O'ng panel - To'lov ma'lumotlari -->
+        <div class="col-md-6 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-credit-card me-2"></i>
+                        To'lov ma'lumotlari
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <!-- Jami summa -->
+                    <div class="mb-4">
+                        <div class="input-group input-group-lg d-flex justify-content-between align-items-center">
+                            <h4 class="form-label">Buyurtmalar:</h4>
+                            <input type="hidden" name="order_id" id="order_id" value="{{ order.id }}" >
+
+                            <input type="hidden" name="place_id" id="place_id"
+                            {% if order.place %}
+                            value="{{ order.place_id }}" 
+                            
+                            {% else %}
+                            value=""
+                            {% endif %}
+                            >
+
+                            <!-- <input type="number" class="form-control form-control-lg" id="totalAmount" value="{{ order.total_price }}" readonly> -->
+                            <h4 class="text-dark summa" id="totalAmountText" >{{ order.total_price }} </h4>
+                            <!-- <span class="input-group-text">so'm</span> -->
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                           <h4>Ofisant foizi</h4>
+                           <h4 id="waiterFeeText" class="summa">{{ order.waiter_fee }}</h4>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <h4>Joy xaqi</h4>
+                            <h4 id="placeFeeText" class="summa">{{ order.place_fee }}</h4>
+                         </div>
+                         <div class="d-flex justify-content-between align-items-center">
+                            <h4 class="fw-bold">Jami summa</h4>
+                            <h4 class="fw-bold summa" id="totalAmountText" >{{ order.total_amount }}</h4>
+                         </div>
+                    </div>
+
+                    <script>
+                        document.querySelectorAll('.summa').forEach(item => {
+                            item.textContent = formatWithSpace(parseInt(item.textContent)) + ' so\'m';
+                        });
+                        function formatWithSpace(number) {
+                            return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+                        }
+                    </script>
+
+                    <!-- To'lov usuli -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">To'lov usuli:</label>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="card payment-method-card selected" onclick="selectPaymentMethod('cash')" style="cursor: pointer;">
+                                    <div class="card-body text-center p-1">
+                                        <i class="fas fa-money-bill-wave  text-success mb-1"></i>
+                                        <h6 class="mb-0">Naqd pul</h6>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card payment-method-card" onclick="selectPaymentMethod('card')" style="cursor: pointer;">
+                                    <div class="card-body text-center p-1">
+                                        <i class="fas fa-credit-card  text-primary mb-1"></i>
+                                        <h6 class="mb-0">Karta</h6>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Berilgan summa -->
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" checked>
+                            <label class="form-check-label" for="PrintCheck">  
+                               Chek chiqarish
+                            </label>
+                          </div>
+                        <!-- <label class="form-label fw-bold">Berilgan summa:</label>
+                        <div class="input-group input-group-lg">
+                            <input type="number" class="form-control form-control-lg" id="paymentAmount" placeholder="0" min="0">
+                            <span class="input-group-text">so'm</span>
+                        </div> -->
+                    </div>
+
+                    <!-- Chegirma -->
+                    <!-- <div class="mb-4">
+                        <label class="form-label fw-bold">Chegirma (%):</label>
+                        <div class="input-group">
+                            <input type="number" class="form-control" id="discountPercent" placeholder="0" min="0" max="100">
+                            <span class="input-group-text">%</span>
+                            <span class="input-group-text" id="discountAmount">0 so'm</span>
+                        </div>
+                    </div> -->
+
+                    <!-- Izoh -->
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Izoh (Ixtiyoriy):</label>
+                        <textarea class="form-control" id="paymentNotes" rows="2" placeholder="Qo'shimcha ma'lumot..."></textarea>
+                    </div>
+
+                    <!-- To'lov buttonlari -->
+                    <div class="row">
+                       
+                            <button class="btn btn-success btn-lg " style="width: 47%;"  onclick="processPayment()">
+                                <i class="fas fa-check-circle me-2"></i>
+                                To'lovni yopish
+                            </button>
+                      
+                            <button class="btn btn-warning btn-lg " style="width: 47%; margin-left: 6%;"  onclick="processPaymentWithoutPayment()">
+                                <i class="fas fa-times-circle "></i>
+                                To'lovsiz yopish
+                            </button>
+                       
+                    </div>
+                </div>
+
+
+             
+
+
+            </div>
+        </div>
+
+
+           <!-- Chap panel - Qaytim summasini ko'rsatish va Num Pad -->
+           <div class="col-md-6 mb-4">
+            <!-- Qaytim summasini ko'rsatish -->
+            <div class="card w-100 mb-4">
+                <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-calculator me-2"></i>
+                        Qaytim summasini hisoblash
+                    </h6>
+                </div>
+                <div class="card-body p-1">
+                    <div class="row mb-3">
+                        
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Berilgan summa:</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control form-control-lg"
+                                 id="givenAmount" value="{{ order.total_amount }}" >
+                                <span class="input-group-text">so'm</span>
+                            </div>
+                        </div>
+                        <script>
+                            let t = document.getElementById("givenAmount").value ;
+                            document.getElementById("givenAmount").value = parseInt(t);
+                        </script>
+                        <div class="col-12">
+                            <label class="form-label fw-bold">Qaytim summasi:</label>
+                            <div class="input-group">
+                                <input type="number" class="form-control form-control-lg"
+                                 id="refundAmount" value="0" readonly>
+                                <span class="input-group-text">so'm</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                   
+                </div>
+            </div>
+
+            <style>
+                .num-pad .col-4 button{
+                    height: 50px !important;
+                }
+            </style>
+
+            <!-- Num Pad -->
+            <div class="card w-100">
+                <div class="card-header bg-secondary text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-keyboard me-2"></i>
+                        Num Pad
+                    </h6>
+                </div>
+                <div class="card-body">
+                    <div class="num-pad">
+                        <div class="row g-2 mb-2">
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('7')">7</button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('8')">8</button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('9')">9</button>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('4')">4</button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('5')">5</button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('6')">6</button>
+                            </div>
+                        </div>
+                        <div class="row g-2 mb-2">
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('1')">1</button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('2')">2</button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('3')">3</button>
+                            </div>
+                        </div>
+                        <div class="row g-2">
+                            <div class="col-4">
+                                <button class="btn btn-outline-secondary btn-lg w-100" onclick="addToNumPad('0')">0</button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-warning btn-lg w-100" onclick="clearNumPad()">C</button>
+                            </div>
+                            <div class="col-4">
+                                <button class="btn btn-outline-danger btn-lg w-100" onclick="deleteLastDigit()">⌫</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+       
+
+
+    </div>
+</div>
+
+
+<div id="printArea" style="display:none;"></div>
+<style>
+    @media print {
+    body * {
+        visibility: hidden;
+    }
+    #printArea, #printArea * {
+        visibility: visible;
+    }
+    #printArea {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
+</style>
+<!-- Printer uchun hidden div -->
+<div id="printReceipt" class="print-receipt" style="display: none;">
+    <div class="receipt-container">
+        <div class="receipt-header">
+            <h2 class="receipt-title">To'lov Cheki</h2>
+            <p class="receipt-info">Buyurtma raqami: #{{ order.id }}</p>
+            {% if order.reg_date %}
+            <p class="receipt-info">Sana: {{ order.reg_date.strftime('%d.%m.%Y %H:%M') }}</p>
+            {% endif %}
+        </div>
+        
+        {% if order.place %}
+        <div class="receipt-section">
+            <p><strong>Zal:</strong> {{ order.place.hall.name if order.place.hall else '-' }}</p>
+            <p><strong>Joy:</strong> {{ order.place.name }}</p>
+        </div>
+        {% endif %}
+        
+        {% if order.waiter %}
+        <div class="receipt-section">
+            <p><strong>Ofisant:</strong> {{ order.waiter.full_name() if order.waiter.full_name() else order.waiter.username }}</p>
+        </div>
+        {% endif %}
+        
+        <div class="receipt-divider"></div>
+        
+        <div class="receipt-items">
+            <table class="receipt-table">
+                <thead>
+                    <tr>
+                        <th>Nomi</th>
+                        <th>Miqdori</th>
+                        <th>Narxi</th>
+                        <th>Jami</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in order.items %}
+                    <tr>
+                        <td>{{ item.food.name if item.food else 'Noma\'lum' }}</td>
+                        <td>{{ item.quantity|int if item.quantity == item.quantity|int else item.quantity }} 
+                            {% if item.weight_type %}{{ item.weight_type }}{% endif %}</td>
+                        <td>{{ item.price|int }} </td>
+                        <td>{{ (item.price * item.quantity)|int }} </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="receipt-divider"></div>
+        
+        <div class="receipt-totals">
+            <div class="receipt-total-row">
+                <span>Buyurtmalar:</span>
+                <span>{{ order.total_price|int }} so'm</span>
+            </div>
+            {% if order.waiter_fee and order.waiter_fee > 0 %}
+            <div class="receipt-total-row">
+                <span>Ofisant foizi:</span>
+                <span>{{ order.waiter_fee|int }} so'm</span>
+            </div>
+            {% endif %}
+            {% if order.place_fee and order.place_fee > 0 %}
+            <div class="receipt-total-row">
+                <span>Joy xaqi:</span>
+                <span>{{ order.place_fee|int }} so'm</span>
+            </div>
+            {% endif %}
+            <div class="receipt-total-row receipt-total-final">
+                <span><strong>JAMI:</strong></span>
+                <span><strong>{{ order.total_amount|int }} so'm</strong></span>
+            </div>
+        </div>
+        
+        {% if order.payment_method %}
+        <div class="receipt-section">
+            <p><strong>To'lov usuli:</strong> 
+            {% if order.payment_method == 'cash' %}
+            Naqd pul
+            {% elif order.payment_method == 'card' %}
+            Karta
+            {% else %}
+            {{ order.payment_method }}
+            {% endif %}
+            </p>
+        </div>
+        {% endif %}
+        
+        <div class="receipt-footer">
+            <p>Tashrifingiz uchun rahmat!</p>
+           
+        </div>
+    </div>
+</div>
+
+<!-- To'lovsiz yopish modal -->
+<div class="modal fade" id="paymentWithoutModal" tabindex="-1" aria-labelledby="paymentWithoutModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="paymentWithoutModalLabel">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    To'lovsiz yopish sababi
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="paymentWithoutForm">
+                    <div class="mb-4 px-3">
+                        <label class="form-label fw-bold">Sababni tanlang:</label>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="reason" id="reason1" value="customer_left">
+                            <label class="form-check-label" for="reason1">
+                                <i class="fas fa-user-times me-2 text-danger"></i>
+                                Mijoz ketib qoldi
+                            </label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="reason" id="reason2" value="cashier_error">
+                            <label class="form-check-label" for="reason2">
+                                <i class="fas fa-exclamation-circle me-2 text-warning"></i>
+                                Ofisant xatosi
+                            </label>
+                        </div>
+                        <div class="form-check mb-3">
+                            <input class="form-check-input" type="radio" name="reason" id="reason3" value="company_paid">
+                            <label class="form-check-label" for="reason3">
+                                <i class="fas fa-building me-2 text-info"></i>
+                                Kompaniya xisobidan to'landi
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Qo'shimcha izoh:</label>
+                        <textarea class="form-control" id="additionalNotes" rows="3" placeholder="Qo'shimcha ma'lumot kiriting..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>
+                    Yopish
+                </button>
+                <button type="button" class="btn btn-warning" onclick="savePaymentWithoutReason()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .payment-method-card {
+        transition: all 0.3s ease;
+        border: 2px solid #dee2e6;
+    }
+    
+    .payment-method-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        border-color: #0d6efd;
+    }
+    
+    .payment-method-card.selected {
+        border-color: #198754;
+        background-color: #d1e7dd;
+    }
+    
+    .num-pad .btn {
+        font-size: 1.2rem;
+        font-weight: 600;
+        height: 50px;
+    }
+    
+    .num-pad .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .form-control:read-only {
+        background-color: #e9ecef;
+        cursor: not-allowed;
+    }
+    
+    .card-header {
+        border-bottom: none;
+    }
+    
+    /* Modal stillari */
+    .modal-header.bg-warning {
+        background-color: #ffc107 !important;
+    }
+    
+    .modal .form-check-input:checked {
+        background-color: #ffc107;
+        border-color: #ffc107;
+    }
+
+    .modal .form-check-input {
+       opacity: 0;
+    }
+    
+    .form-check-label {
+        cursor: pointer;
+        padding-left: 0.5rem;
+    }
+    
+    .modal .form-check {
+        padding: 0.5rem;
+        border: 1px solid #dee2e6;
+        border-radius: 0.375rem;
+        transition: all 0.3s ease;
+    }
+    
+    .form-check:hover {
+        background-color: #f8f9fa;
+        border-color: #ffc107;
+    }
+    
+    .form-check-input:checked + .form-check-label {
+        font-weight: 600;
+    }
+
+    @page {
+  size: auto;
+  margin: 0;
+}
+
+    
+    /* Print uchun stillar */
+    @media print {
+        body * {
+            visibility: hidden;
+        }
+
+        #sizer{
+            height: auto !important;
+        }
+        
+        .print-receipt,
+        .print-receipt * {
+            visibility: visible;
+        }
+
+        .print-receipt {
+            height: auto !important;
+        page-break-after: avoid;
+        page-break-before: avoid;
+        page-break-inside: avoid;
+    }
+
+    .receipt-container {
+        page-break-inside: avoid;
+    }
+        
+        .print-receipt {
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 100%;
+            /* height: auto !important; */
+        }
+        
+        .receipt-container {
+            /* max-width: 300px; */
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+    }
+    
+    @media screen {
+        .print-receipt {
+            display: none !important;
+        }
+    }
+    
+    .receipt-container {
+        max-width: 300px;
+        margin: 0 auto;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+        background: white;
+    }
+    
+    .receipt-header {
+        text-align: center;
+        border-bottom: 2px dashed #333;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+    
+    .receipt-title {
+        font-size: 24px;
+        font-weight: bold;
+        margin: 0 0 10px 0;
+    }
+    
+    .receipt-info {
+        margin: 5px 0;
+        font-size: 14px;
+        color: #666;
+    }
+    
+    .receipt-section {
+        margin: 10px 0;
+        font-size: 14px;
+    }
+    
+    .receipt-divider {
+        border-top: 1px dashed #333;
+        margin: 15px 0;
+    }
+    
+    .receipt-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 12px;
+        margin: 10px 0;
+    }
+    
+    .receipt-table thead th {
+        text-align: left;
+        border-bottom: 1px solid #333;
+        padding: 5px 0;
+        font-weight: bold;
+    }
+    
+    .receipt-table tbody td {
+        padding: 5px 0;
+    }
+    
+    .receipt-table tbody tr:last-child td {
+        padding-bottom: 10px;
+    }
+    
+    .receipt-totals {
+        margin: 15px 0;
+    }
+    
+    .receipt-total-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 5px 0;
+        font-size: 14px;
+    }
+    
+    .receipt-total-final {
+        border-top: 2px solid #333;
+        margin-top: 10px;
+        padding-top: 10px;
+        font-size: 16px;
+    }
+    
+    .receipt-footer {
+        text-align: center;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px dashed #333;
+        font-size: 14px;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    let selectedPaymentMethod = 'cash';
+    let placeId = '';
+    let orderAmount = 133000;
+
+    // To'lov usulini tanlash
+    function selectPaymentMethod(method) {
+        selectedPaymentMethod = method;
+        
+        // Barcha cardlardan selected class ni olib tashlash
+        document.querySelectorAll('.payment-method-card').forEach(card => {
+            card.classList.remove('selected');
+        });
+        
+        // Tanlangan cardga selected class qo'shish
+        event.target.closest('.payment-method-card').classList.add('selected');
+        
+        console.log('Tanlangan to\'lov usuli:', method);
+    }
+
+
+    // NumPad orqali kiritilayotgan qiymat
+    let currentInput =  getOrderTotal();
+
+    // Buyurtma summasi (readonly inputdan olinadi)
+    function getOrderTotal() {
+        const totalInput = '{{ order.total_amount }}';
+        const value = parseInt(totalInput);
+        return isNaN(value) ? 0 : value;
+    }
+
+    // Qaytimni hisoblash
+    function calculateRefund() {
+        const given = parseInt(currentInput);
+        const total = getOrderTotal();
+
+        if (isNaN(given) || given < total) {
+            document.getElementById("refundAmount").value = 0;
+            return;
+        }
+
+        const refund = given - total;
+        document.getElementById("refundAmount").value = refund;
+    }
+
+    // Raqam qo‘shish
+    function addToNumPad(digit) {
+        if (digit === '0' && currentInput === "") return; // 0 bilan boshlanmasin
+        currentInput += digit;
+        updateGivenAmount();
+        calculateRefund();
+    }
+
+    // Tozalash
+    function clearNumPad() {
+        currentInput = "";
+        updateGivenAmount();
+        document.getElementById("refundAmount").value = 0;
+    }
+
+    // Oxirgi raqamni o‘chirish
+    function deleteLastDigit() {
+        currentInput = currentInput.slice(0, -1);
+        updateGivenAmount();
+        calculateRefund();
+    }
+
+    // Inputni yangilash
+    function updateGivenAmount() {
+        const inputField = document.getElementById("givenAmount");
+        inputField.value = currentInput;
+    }
+
+    // Sahifa yuklanganda qaytimni hisoblash
+    window.onload = function () {
+        currentInput = document.getElementById("givenAmount").value || "";
+        calculateRefund();
+    };
+
+
+    // Chegirma hisoblash
+    // document.getElementById('discountPercent').addEventListener('input', function() {
+    //     const discountPercent = parseFloat(this.value) || 0;
+    //     const discountAmount = (orderAmount * discountPercent) / 100;
+    //     document.getElementById('discountAmount').textContent = discountAmount.toLocaleString() + ' so\'m';
+    // });
+
+    // Berilgan summa o'zgarishida qaytim hisoblash
+    // document.getElementById('paymentAmount').addEventListener('input', function() {
+    //     calculateChange();
+    // });
+    function sendPaymentData(orderId, data) {
+        axios.post(`/api/orders/${orderId}/payment/`, data)
+            .then(function (response) {
+               
+           localStorage.setItem("paymenSuccess", true)
+           location.href = "/"
+            // serverdan kelgan javob
+            })
+            .catch(function (error) {
+            Toastify({
+                text: 'Xatolik yuz berdi: ' + error.response.data.detail,
+                duration: 3000,
+                gravity: 'top',
+                className: "danger",
+                position: 'center',
+                stopOnFocus: true,
+                close: true,
+            }).showToast();
+            });
+}
+
+    // To'lovni yopish
+    function processPayment() {
+        const orderId = document.getElementById('order_id').value;
+        if (!selectedPaymentMethod) {
+            alert('Iltimos, to\'lov usulini tanlang!');
+            return;
+        }
+        
+        const paymentAmount = parseFloat(getOrderTotal()) || 0;
+        const discountPercent = 0;//parseFloat(document.getElementById('discountPercent').value) || 0;
+        const notes = document.getElementById('paymentNotes').value;
+        
+        // Checkbox ni tekshirish va print qilish
+        const printCheckbox = document.getElementById('flexSwitchCheckChecked');
+        if (printCheckbox && printCheckbox.checked) {
+  
+        const printArea = document.getElementById('printArea');
+    printArea.innerHTML = document.getElementById('printReceipt').innerHTML;
+    printArea.style.height = 'auto';
+    printArea.style.display = 'block';
+
+    // Printni chaqirish
+    window.print();
+
+    // Printdan keyin yashirish
+    setTimeout(() => {
+        printArea.innerHTML = '';
+        printArea.style.display = 'none';
+    }, 100);
+ 
+}
+
+        
+        console.log('To\'lov ma\'lumotlari:', {
+            paymentMethod: selectedPaymentMethod,
+            orderAmount: orderAmount,
+            orderId: orderId,
+            status:'completed',
+            paymentAmount: paymentAmount,
+            discountPercent: discountPercent,
+            notes: notes,
+            paid: true
+        });
+        sendPaymentData(orderId, {
+            paymentMethod: selectedPaymentMethod,
+            orderAmount: orderAmount,
+            orderId: orderId,
+            status:'completed',
+            paymentAmount: paymentAmount,
+            discountPercent: discountPercent,
+            notes: notes,
+            paid: true
+        });
+        
+        // alert('To\'lov muvaffaqiyatli amalga oshirildi!');
+    }
+
+    // To'lovsiz yopish
+    function processPaymentWithoutPayment() {
+        // Modal ochish
+        const modal = new bootstrap.Modal(document.getElementById('paymentWithoutModal'));
+        modal.show();
+    }
+
+    // To'lovsiz yopish sababini saqlash
+    function savePaymentWithoutReason() {
+        const selectedReason = document.querySelector('input[name="reason"]:checked');
+        const additionalNotes = document.getElementById('additionalNotes').value;
+        const orderId = document.getElementById('order_id').value;
+        
+        if (!selectedReason) {
+            alert('Iltimos, sababni tanlang!');
+            return;
+        }
+        
+        const reasonText = selectedReason.nextElementSibling.textContent.trim();
+        
+        console.log('To\'lovsiz yopish sababi:', {
+            orderId: orderId,
+            reason: selectedReason.value,
+            reasonText: reasonText,
+            additionalNotes: additionalNotes,
+            orderAmount: orderAmount,
+            paid: false
+        });
+         sendPaymentData(orderId, {
+             paymentMethod: null,
+             orderId: orderId,
+             status:'debtor',
+             notes: reasonText,
+             paymentAmount: 0,
+             discountPercent: 0,
+             orderAmount: 0,
+             paid: false,
+            
+         });
+        
+        // Bu yerda serverga ma'lumot yuborish kerak
+        // fetch('/api/orders/' + orderId + '/close-without-payment', {
+        //     method: 'POST',
+        //     headers: {
+        //         'Content-Type': 'application/json',
+        //     },
+        //     body: JSON.stringify({
+        //         reason: selectedReason.value,
+        //         additionalNotes: additionalNotes
+        //     })
+        // })
+        // .then(response => response.json())
+        // .then(data => {
+        //     if (data.success) {
+        //         alert('Buyurtma to\'lovsiz yopildi!');
+        //         // Modal yopish
+        //         const modal = bootstrap.Modal.getInstance(document.getElementById('paymentWithoutModal'));
+        //         modal.hide();
+        //         // Sahifani qayta yuklash yoki boshqa sahifaga o'tish
+        //         window.location.href = '/';
+        //     } else {
+        //         alert('Xatolik yuz berdi: ' + data.message);
+        //     }
+        // })
+        // .catch(error => {
+        //     console.error('Error:', error);
+        //     alert('Xatolik yuz berdi!');
+        // });
+        
+        // Hozircha test uchun
+        alert('Buyurtma to\'lovsiz yopildi!\nSabab: ' + reasonText);
+        
+        // Modal yopish
+        const modal = bootstrap.Modal.getInstance(document.getElementById('paymentWithoutModal'));
+        modal.hide();
+        
+        // Formani tozalash
+        document.getElementById('paymentWithoutForm').reset();
+    }
+
+    // Sahifa yuklanganda
+    // document.addEventListener('DOMContentLoaded', function() {
+    //     calculateChange();
+    // });
+</script>
+{% endblock %}

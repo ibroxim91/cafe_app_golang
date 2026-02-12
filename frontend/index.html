@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Kitchen Management System{% endblock %}</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/assets/images/favicon.ico" type="image/x-icon">
+
+    <!-- Bootstrap CSS -->
+    <link href="/assets/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" type="text/css" href="/assets/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="/assets/css/toastify.css">
+    <!-- <script src="{{ url_for('static', path='js/petite-vue.js') }}"></script>    -->
+    <script defer src="/assets/js/alpine.js"></script>
+    <link rel="stylesheet" href="/assets/css/index.css">
+    <link rel="stylesheet" href="/assets/css/waiter_salary.css">
+    <link rel="stylesheet" href="/assets/css/new_order.css">
+
+
+</head>
+
+<body>
+
+    <!-- 
+    <div class="end_subscription_alert alert alert-warning alert-dismissible fade show" role="alert">
+        <strong>{{ request.session.get('end_subscription_days') }}</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div> -->
+
+
+
+
+    <!-- Navigation -->
+    <nav id="navbar" class="navbar navbar-expand-lg navbar-dark"
+        style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000;">
+        <div class="container-fluid px-4">
+
+            <!-- <a class="navbar-brand" href="/">
+                <i class="fas fa-utensils me-2"></i>
+                Kitchen 
+            </a> -->
+
+
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav" style="margin-right: 15px !important;">
+
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/" id="nav-home">
+                            <i class="fas fa-chair"></i>Stollar
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="loadPage('/pages/foods.html', initFoodsPage) "
+                            id="nav-foods">
+                            <i class="fas fa-utensils me-2"></i>Taomlar
+                        </a>
+                    </li>
+
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="/reports" id="nav-reports">
+                            <i class="fas fa-chart-bar"></i>Hisobotlar
+                        </a>
+                    </li> -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link " href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-calculator"></i>Hisobotlar
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="nav-settings" style="left: -50px !important;">
+
+                            <li><a class="dropdown-item" href="#"
+                                    onclick="loadPage('/pages/reports.html', initFunction)" id="nav-reports">
+                                    <i class="fas fa-chart-bar me-2"></i>Buyurtmalar hisoboti
+                                </a>
+                            </li>
+
+                            <li><a class="dropdown-item" href="/foods-sold" id="nav-foods-sold">
+                                    <i class="fas fa-utensils me-2"></i>Sotilgan ovqatlar
+                                </a>
+                            </li>
+
+                            <li>
+                                <a class="dropdown-item" href="/officant-salary" id="nav-officant-salary">
+                                    <i class="fas fa-money-bill me-2"></i>Offisantlar oyligi
+                                </a>
+                            </li>
+
+                        </ul>
+                    </li>
+
+
+                    <!-- <li class="nav-item">
+                        <a class="nav-link" href="/officant-salary" id="nav-officant-salary">
+                            <i class="fas fa-pie-chart"></i>Offisantlar oyligi
+                        </a>
+                    </li> -->
+
+                    <li class="nav-item ">
+                        <a class="btn btn-outline-light bg-light" href="/new-order" role="button">
+                            <!-- data-bs-toggle="dropdown" aria-expanded="false"  id="nav-buyurma" -->
+                            <!-- <i class="fas fa-plus"></i> -->
+                            <img src="/assets/images/pet-shop.png" alt="new order" style="width: 20px; height: 20px;">
+                        </a>
+
+                    </li>
+
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link " href="#" id="nav-settings" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">
+                            <i class="fas fa-cog"></i>
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="nav-settings" style="left: -150px !important;">
+
+                            <li><a class="dropdown-item" href="#" onclick="loadPage('/pages/halls.html', initHalls)"
+                                    id="nav-places">
+                                    <i class="fas fa-map-marker-alt me-2"></i>Zallar
+                                </a></li>
+
+                            <li><a class="dropdown-item" href="#"
+                                    onclick="loadPage('/pages/personal.html', initPersonal)" id="nav-statistics">
+                                    <i class="fas fa-users me-2"></i>Xodimlar
+                                </a></li>
+
+
+
+
+                            <li>
+                                <a class="dropdown-item" href="#"
+                                    onclick="loadPage('/pages/waiter_salary.html', initWaiterSalary)"
+                                    id="nav-statistics">
+                                    <i class="fas fa-pie-chart me-2"></i>Offisantlar foizi
+                                </a>
+                            </li>
+
+                            <li><a class="dropdown-item" href="#"
+                                    onclick="loadPage('/pages/company_data.html', initCompanyData)" id="nav-statistics">
+                                    <i class="fas fa-building me-2"></i>Tashkilot ma'lumotlari
+                                </a></li>
+
+                            <li><a class="dropdown-item text-danger" href="/logout">
+                                    <i class="text-danger fas fa-sign-out-alt me-2"></i>
+                                    <span class="text-danger">Chiqish</span>
+                                </a></li>
+
+                        </ul>
+                    </li>
+
+
+
+
+                    <li class="nav-item ">
+                        <a class="nav-link " href="/logout" role="button">
+                            <!-- <i class="fas fa-user"></i>  -->
+                            <i class="fas fa-sign-out-alt me-2"></i>
+                        </a>
+
+                    </li>
+
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="app">
+
+    </main>
+    <script src="/assets/js/axios.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="/assets/js/bootstrap.js"></script>
+    <script type="text/javascript" src="/assets/js/toastify.js"></script>
+
+
+    <script>
+
+        // Active menu ni belgilash
+        document.addEventListener('DOMContentLoaded', function () {
+            const currentPath = window.location.pathname;
+            const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+            const dropdownItems = document.querySelectorAll('.dropdown-item');
+
+            navLinks.forEach(link => {
+                if (link.getAttribute('href') === currentPath) {
+                    link.classList.add('active');
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            dropdownItems.forEach(item => {
+                if (item.getAttribute('href') === currentPath) {
+                    item.classList.add('active');
+                    // Also highlight the dropdown toggle if any dropdown item is active
+                    const dropdownToggle = document.getElementById('nav-settings');
+                    if (dropdownToggle) {
+                        dropdownToggle.classList.add('active');
+                    }
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+        });
+
+        function loadPage(url, pageInitFunction) {
+            fetch(url)
+                .then(res => res.text())
+                .then(html => {
+
+                    document.getElementById("app").innerHTML = html;
+
+                    if (pageInitFunction) {
+                        pageInitFunction();
+                    }
+                })
+                .catch(err => {
+                    document.getElementById("app").innerHTML = "<p>Error loading page</p>";
+                });
+        }
+
+        function loadOrderPage(placeId, orderId, withYou = false) {
+            alert("loadOrderPage")
+            fetch(`/pages/new_order.html`)
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById("app").innerHTML = html;
+                    initOrderData(placeId, orderId, withYou)
+                })
+                .catch(err => {
+                    console.log(err)
+                    document.getElementById("app").innerHTML = "<p>Error loading page</p>";
+                });
+        }
+
+        function initFunction() {
+            console.log("initFunction");
+        }
+
+
+    </script>
+    <script src="/assets/js/foods.js"></script>
+    <script src="/assets/js/categories.js"></script>
+    <!-- 
+    <script src="/assets/js/halls.js"></script>
+     -->
+
+    <script src="/assets/js/token.js"></script>
+    <script src="/assets/js/login.js"></script>
+    <script src="/assets/js/check.js"></script>
+    <script src="/assets/js/block_page.js"></script>
+    <script src="/assets/js/index.js"></script>
+
+    <script src="/assets/js/halls.js"></script>
+    <script src="/assets/js/places.js"></script>
+
+    <script src="/assets/js/personal.js"></script>
+    <script src="/assets/js/waiter_salary.js"></script>
+    <script src="/assets/js/company_data.js"></script>
+    <script src="/assets/js/new_order.js"></script>
+    <script src="/assets/js/cart.js"></script>
+    <script src="/assets/js/cartitem.js"></script>
+    <script src="/assets/js/service_type.js"></script>
+    <script src="/assets/js/load_order_page_fods.js"></script>
+
+
+    <script>
+
+
+        if (checkCompany()) {
+            const token = getToken()
+            if (!token) {
+                document.getElementById('navbar').style.display = 'none'
+                loadPage("/pages/login.html");
+            } else {
+                loadPage("/pages/index.html", initIndexjs);
+
+            }
+        }
+
+    </script>
+</body>
+
+</html>

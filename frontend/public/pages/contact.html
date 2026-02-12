@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Aloqa - Kitchen Management{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold text-dark mb-4">
+                    <i class="fas fa-envelope me-3 text-primary"></i>
+                    Biz bilan bog'laning
+                </h1>
+                <p class="lead text-muted">
+                    Savollaringiz bormi? Biz bilan bog'laning va tezda javob oling.
+                </p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-phone text-primary fa-3x mb-3"></i>
+                            <h5 class="card-title">Telefon</h5>
+                            <p class="card-text text-muted">
+                                <a href="tel:+998901234567" class="text-decoration-none">
+                                    +998 90 123-45-67
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body text-center p-4">
+                            <i class="fas fa-envelope text-primary fa-3x mb-3"></i>
+                            <h5 class="card-title">Email</h5>
+                            <p class="card-text text-muted">
+                                <a href="mailto:info@kitchen.uz" class="text-decoration-none">
+                                    info@kitchen.uz
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-body p-5">
+                    <h3 class="h4 mb-4">Xabar yuborish</h3>
+                    <form>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label for="firstName" class="form-label">Ism</label>
+                                <input type="text" class="form-control" id="firstName" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="lastName" class="form-label">Familiya</label>
+                                <input type="text" class="form-control" id="lastName" required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="subject" class="form-label">Mavzu</label>
+                            <select class="form-select" id="subject" required>
+                                <option value="">Tanlang...</option>
+                                <option value="support">Texnik yordam</option>
+                                <option value="sales">Savdo bo'yicha savollar</option>
+                                <option value="partnership">Hamkorlik</option>
+                                <option value="other">Boshqa</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Xabar</label>
+                            <textarea class="form-control" id="message" rows="5" required 
+                                      placeholder="Xabaringizni yozing..."></textarea>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg px-5">
+                                <i class="fas fa-paper-plane me-2"></i>Xabar yuborish
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="text-center mt-5">
+                <h4 class="mb-4">Ijtimoiy tarmoqlarda bizni kuzating</h4>
+                <div class="d-flex justify-content-center gap-3">
+                    <a href="#" class="btn btn-outline-primary btn-lg">
+                        <i class="fab fa-telegram"></i> Telegram
+                    </a>
+                    <a href="#" class="btn btn-outline-primary btn-lg">
+                        <i class="fab fa-facebook"></i> Facebook
+                    </a>
+                    <a href="#" class="btn btn-outline-primary btn-lg">
+                        <i class="fab fa-instagram"></i> Instagram
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,261 @@
+.row {
+    gap: 0 !important;
+    margin-top: 0 !important;
+    /* padding: 0 !important; */
+}
+
+.card-header {
+    padding: 5px !important;
+}
+
+
+.row.gap-1 {
+    gap: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.col-lg-4,
+.col-lg-8 {
+    padding-left: 5px !important;
+    padding-right: 5px !important;
+    margin-bottom: 0 !important;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 30px);
+    overflow: hidden;
+}
+
+.col-lg-4 {
+    height: calc(350vh - 30px) !important;
+
+}
+
+.col-lg-4 .card,
+.col-lg-8 .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+}
+
+.col-lg-4 .card-header,
+.col-lg-8 .card-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: white;
+    flex-shrink: 0;
+}
+
+.col-lg-4 .card-body,
+.col-lg-8 .card-body {
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    /* Firefox */
+    -ms-overflow-style: none;
+    /* IE and Edge */
+    -webkit-overflow-scrolling: touch;
+}
+
+.col-lg-4 .card-body::-webkit-scrollbar,
+.col-lg-8 .card-body::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+}
+
+.card {
+    margin-bottom: 0 !important;
+}
+
+.card-body,
+.card-header,
+.p-3,
+.mb-2,
+.mb-3,
+.mb-4 {
+    padding: 5px !important;
+    margin-bottom: 5px !important;
+}
+
+.card-body.p-0 {
+    padding: 0 !important;
+}
+
+/* 
+.col-lg-4 .card-body.p-0 {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+} */
+
+.categories-scroll-container .btn {
+    margin-right: 3px !important;
+    margin-bottom: 3px !important;
+}
+
+.cart-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: visible;
+}
+
+.cart-wrapper::-webkit-scrollbar {
+    display: none;
+    /* Chrome, Safari, Opera */
+}
+
+#cartItems {
+    flex: 1;
+    padding: 10px;
+}
+
+.cart-summary-fixed {
+    position: sticky;
+    bottom: 0;
+    width: 100%;
+    background: #f8f9fa;
+    padding: 10px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    margin-top: auto;
+}
+
+
+.product-card {
+    position: relative;
+    background-size: 90%;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.food-name {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: black;
+    color: #f8f9fa;
+    font-size: 15px !important;
+    padding: 2px;
+}
+
+.food-priced-flex {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    background: black;
+}
+
+.food-priced-flex span {
+    color: #f8f9fa;
+    font-size: 15px !important;
+}
+
+.product-card {
+    position: relative;
+    background-size: 80%;
+    background-position: top center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.2s ease;
+    min-height: 160px;
+}
+
+.product-card:hover {
+    transform: scale(1.02);
+}
+
+/* Status ranglari */
+.bg-danger-card {
+    background-color: rgba(220, 53, 69, 0.2);
+}
+
+.bg-warning-card {
+    background-color: rgba(255, 193, 7, 0.2);
+}
+
+.bg-secondary-card {
+    background-color: rgba(108, 117, 125, 0.2);
+}
+
+/* Taom nomi */
+.food-name {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    font-size: 14px;
+    padding: 4px 6px;
+    border-bottom-left-radius: 6px;
+    z-index: 2;
+}
+
+/* Narx bloki */
+.food-priced-flex {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: white;
+    padding: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #ddd;
+    z-index: 2;
+}
+
+.food-priced-flex span {
+    font-size: 14px;
+    font-weight: 600;
+    color: #28a745;
+}
+
+/* Card-body ichidagi matnlar */
+.product-card .card-body {
+    position: relative;
+    z-index: 3;
+    padding-top: 60%;
+    /* rasm balandligi */
+    padding-bottom: 40px;
+    /* narx bloki uchun joy */
+}
+
+.food-status {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -90%);
+    min-width: 80px;
+}
+
+.small-text {
+    font-size: 1em !important;
+}
+
+.product-card {
+    width: 100%;
+    /* height: 90px; */
+    display: flex;
+    align-items: top;
+    justify-content: center;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+
+.product-card img {
+    max-width: 100%;
+    max-height: 80%;
+    object-fit: fit;
+    /* proporsiyani saqlaydi */
+    display: block;
+    margin-bottom: 15px;
+}

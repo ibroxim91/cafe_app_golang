@@ -1,0 +1,56 @@
+
+<div class="container mt-5">
+    <div class="card">
+        <div class="card-headerx p-2 d-flex justify-content-between align-items-center">
+            <h5 class="mb-0"><i class="fas fa-building me-2"></i>Tashkilot ma'lumotlari</h5>
+            <button id="editBtn" class="btn btn-outline-success btn-sm">
+                <i class="fas fa-edit me-1"></i> Tahrirlash
+            </button>
+        </div>
+        <div class="card-body">
+            <form id="companyForm">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="companyName" class="form-label">Nomi</label>
+                        <input type="text" class="form-control" id="companyName" name="name" value="" disabled>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="companyAddress" class="form-label">Manzil</label>
+                        <input type="text" class="form-control" id="companyAddress" name="address" value="" disabled>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="companyEmail" class="form-label">Email</label>
+                        <input type="email" class="form-control" id="companyEmail" name="email" value="" disabled>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="companyPhone" class="form-label">Telefon</label>
+                        <input type="text" class="form-control" id="companyPhone" name="phone" value="" disabled>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="companyDescription" class="form-label">Izoh</label>
+                    <textarea class="form-control" id="companyDescription" name="description" rows="2"
+                        disabled></textarea>
+                </div>
+                <div class="mb-3">
+                    <label for="companyLogo" class="form-label">Logo</label><br>
+
+                    <img id="logoPreview" src="" alt="Logo" style="max-height:60px;">
+
+                    <input type="file" class="form-control mt-2" id="companyLogoInput" name="logo" accept="image/*"
+                        style="display:none;">
+                </div>
+                <div class="d-flex justify-content-end">
+                    <button type="submit" id="saveBtn" class="btn btn-success" style="display:none;">
+                        <i class="fas fa-save me-1"></i> Saqlash
+                    </button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary ms-2" style="display:none;">
+                        Bekor qilish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

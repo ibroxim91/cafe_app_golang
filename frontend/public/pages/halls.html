@@ -1,0 +1,832 @@
+<!-- Page Header -->
+<div class="page-header" style="padding: 1rem !important; margin-bottom: 5px !important; margin-top:15px;">
+    <div class="container-fluid px-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <!-- <h3 class="page-titl" style="color: black;">
+                    <i class="fas fa-building me-2"></i>
+                    Zallar va joylar boshqaruvi
+                </h3>
+                <p class="page-subtitle">
+                    Zallar va joylarni boshqarish
+                </p> -->
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-success me-2" data-bs-toggle="modal" data-bs-target="#addPlaceModal">
+                    <i class="fas fa-plus me-2"></i>
+                    Yangi joy qo'shish
+                </button>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addHallModal">
+                    <i class="fas fa-building me-2"></i>
+                    Yangi zal qo'shish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid px-4">
+    <div class="row">
+
+
+        <!-- Joylar ro'yxati (col-12) -->
+        <div class="col-12 mb-4">
+            <div class="halls-scroll-container mb-2" id="hallsContainer">
+                <!-- Zallar dinamik yuklanadi -->
+            </div>
+            <div class="card">
+                <!-- <div class="card-header bg-primary text-white">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">
+                            <i class="fas fa-chair me-2"></i>
+                            Joylar ro'yxati
+                        </h5>
+                        <div class="btn-group" role="group">
+                            <button class="btn btn-outline-light btn-sm" onclick="filterPlacesByHall('all')">
+                                <i class="fas fa-list me-1"></i>Barchasi
+                            </button>
+                            <button class="btn btn-outline-light btn-sm" onclick="sortPlacesByCapacity('asc')">
+                                <i class="fas fa-sort-amount-up me-1"></i>O'sish
+                            </button>
+                            <button class="btn btn-outline-light btn-sm" onclick="sortPlacesByCapacity('desc')">
+                                <i class="fas fa-sort-amount-down me-1"></i>Kamayish
+                            </button>
+                            <button class="btn btn-outline-light btn-sm" onclick="exportPlacesToCSV()">
+                                <i class="fas fa-download me-1"></i>Export
+                            </button>
+                            <button class="btn btn-outline-light btn-sm" onclick="showPlacesStatistics()">
+                                <i class="fas fa-chart-bar me-1"></i>Statistika
+                            </button>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="card-body">
+                    <!-- Qidiruv -->
+                    <!-- <div class="mb-3">
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-search"></i>
+                            </span>
+                            <input type="text" class="form-control" id="searchPlaces" placeholder="Joy nomi yoki zal bo'yicha qidirish..." onkeyup="searchPlaces(this.value)">
+                        </div>
+                    </div> -->
+
+
+                    <!-- Joylar grid - 4 qator -->
+                    <div class="row g-3" id="placesContainer">
+                        <!-- Joylar dinamik yuklanadi -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yangi joy qo'shish modal -->
+<div class="modal fade" id="addPlaceModal" tabindex="-1" aria-labelledby="addPlaceModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addPlaceModalLabel">
+                    <i class="fas fa-plus me-2"></i>
+                    Yangi joy qo'shish
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addPlaceForm">
+                    <div class="mb-3">
+                        <label for="placeName" class="form-label">Joy nomi</label>
+                        <input type="text" class="form-control" id="placeName" placeholder="Joy nomini kiriting"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Zal</label>
+                        <div class="hall-button-scroll" id="placeHallButtonContainer">
+                            <!-- Zallar dinamik qo'shiladi -->
+                        </div>
+                        <input type="hidden" id="placeHall">
+                        <small class="text-muted d-block mt-1">Avval zalni tanlang.</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="placeCapacity" class="form-label">Kishilar soni</label>
+
+
+                        <input type="number" class="form-control numpad-input" id="placeCapacity"
+                            data-numpad-id="placeCapacityNumPad" placeholder="Kishilar sonini kiriting" min="1" max="50"
+                            required readonly>
+
+                        <!-- Numpad -->
+                        <div class="num-pad-modal mt-3" id="placeCapacityNumPad" style="display: none;">
+                            <div class="row g-2 mb-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '7')">7</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '8')">8</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '9')">9</button>
+                                </div>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '4')">4</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '5')">5</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '6')">6</button>
+                                </div>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '1')">1</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '2')">2</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '3')">3</button>
+                                </div>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('placeCapacity', '0')">0</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                        onclick="deleteLastDigitNumpad('placeCapacity')">⌫</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                        onclick="clearNumpad('placeCapacity')">C</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="mb-3">
+                        <p class="form-label"> To'lov turi </p>
+                        <button type="button" class="btn btn-outline-primary active" id="freePaymentBtn">
+                            <i class="fas fa-check"></i> Bepul
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="paidPaymentBtn">
+                            <i class="fas fa-money-bill"></i> To'lovli
+                        </button>
+
+                        <div class="hidden-div row g-3 mt-1">
+                            <div class="col-6">
+
+                                <label for="placePrice" class="form-label">Narxi</label>
+                                <input type="number" class="form-control numpad-input" id="placePrice"
+                                    data-numpad-id="placePriceNumPad" placeholder="Narxi kiriting" min="0" required
+                                    readonly>
+                                <!-- Numpad -->
+                                <div class="num-pad-modal mt-3" id="placePriceNumPad" style="display: none;">
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '7')">7</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '8')">8</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '9')">9</button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '4')">4</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '5')">5</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '6')">6</button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '1')">1</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '2')">2</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '3')">3</button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('placePrice', '0')">0</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                                onclick="deleteLastDigitNumpad('placePrice')">⌫</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                                onclick="clearNumpad('placePrice')">C</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col-6">
+
+                                <label for="placePriceType" class="form-label">Tur</label>
+                                <select class="form-select" id="placePriceType">
+                                    <option value="percentage">Buyurtmadan foiz %</option>
+                                    <option value="amount">Fiksal summa</option>
+                                </select>
+                            </div>
+                        </div>
+
+                    </div>
+                    <!-- <div class="mb-3">
+                        <label for="placeIcon" class="form-label">Ikonka</label>
+                        <select class="form-select" id="placeIcon">
+                            <option value="chair">Stol (fas fa-chair)</option>
+                            <option value="users">Guruh (fas fa-users)</option>
+                            <option value="couch">Divan (fas fa-couch)</option>
+                            <option value="bed">Yotoq (fas fa-bed)</option>
+                            <option value="table">Stol (fas fa-table)</option>
+                        </select>
+                    </div> -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-success" onclick="addNewPlace()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Yangi zal qo'shish modal -->
+<div class="modal fade" id="addHallModal" tabindex="-1" aria-labelledby="addHallModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addHallModalLabel">
+                    <i class="fas fa-building me-2"></i>
+                    Yangi zal qo'shish
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addHallForm">
+                    <div class="mb-3">
+                        <label for="hallName" class="form-label">Zal nomi *</label>
+                        <input type="text" class="form-control" id="hallName" placeholder="Zal nomini kiriting"
+                            required>
+                    </div>
+
+                    <!-- <div class="mb-3">
+                        <label for="hallDescription" class="form-label">Tavsif</label>
+                        <textarea class="form-control" id="hallDescription" rows="3" placeholder="Zal haqida qisqacha ma'lumot"></textarea>
+                    </div> -->
+
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-primary" onclick="addNewHall()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Zal tahrirlash modal -->
+<div class="modal fade" id="editHallModal" tabindex="-1" aria-labelledby="editHallModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="editHallModalLabel">
+                    <i class="fas fa-edit me-2"></i>
+                    Zalni tahrirlash
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editHallForm">
+                    <input type="hidden" id="editHallId">
+                    <div class="mb-3">
+                        <label for="editHallName" class="form-label">Zal nomi</label>
+                        <input type="text" class="form-control" id="editHallName" placeholder="Zal nomini kiriting"
+                            required>
+                    </div>
+
+                    <!-- <div class="mb-3">
+                        <label for="editHallDescription" class="form-label">Tavsif</label>
+                        <textarea class="form-control" id="editHallDescription" rows="3" placeholder="Zal haqida qisqacha ma'lumot"></textarea>
+                    </div> -->
+                    <!-- <div class="mb-3">
+                        <label for="editHallPlaces" class="form-label">Joylar soni</label>
+                        <input type="number" class="form-control" id="editHallPlaces" placeholder="Joylar sonini kiriting" min="1" required>
+                    </div> -->
+                    <!-- <div class="mb-3">
+                        <label for="editHallIcon" class="form-label">Ikonka</label>
+                        <select class="form-select" id="editHallIcon">
+                            <option value="building">Zal <i class="fas fa-building"></i></option>
+                            <option value="glass-cheers">VIP (fas fa-glass-cheers)</option>
+                            <option value="umbrella-beach">Terrasa (fas fa-umbrella-beach)</option>
+                            <option value="crown">Premium (fas fa-crown)</option>
+                            <option value="users">Katta (fas fa-users)</option>
+                            <option value="door-open">Koridor (fas fa-door-open)</option>
+                        </select>
+                    </div> -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger me-auto" onclick="openHallDeleteConfirm()">
+                    <i class="fas fa-trash me-2"></i>
+                    O'chirish
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-primary" onclick="saveHallChanges()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Hall Delete Confirm Modal -->
+<div class="modal fade" id="hallDeleteConfirmModal" tabindex="-1" aria-labelledby="hallDeleteConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-danger">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="hallDeleteConfirmModalLabel">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    O'chirishni tasdiqlash
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning mb-0" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <span>
+                        <p>Diqqat! Ushbu zalga bog'langan barch joylar va ularga bog'langan buyurtmalar o'chib ketadi .
+                        </p>
+                        <strong id="confirmHallDeleteName"></strong> zalini o'chirishni tasdiqlang. Ushbu amalni
+                        qaytarib bo'lmaydi.
+                    </span>
+                </div>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="confirmHallDeleteCheckbox">
+                    <label class="form-check-label" for="confirmHallDeleteCheckbox">
+                        O'chirishni tasdiqlayman
+                    </label>
+                </div>
+                <input type="hidden" id="confirmDeleteHallId">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ortga</button>
+                <button type="button" class="btn btn-danger" id="confirmHallDeleteBtn" onclick="deleteHall()" disabled>
+                    <i class="fas fa-trash me-2"></i>
+                    O'chirish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Place Edit Modal -->
+<div class="modal fade" id="placeEditModal" tabindex="-1" aria-labelledby="placeEditModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="placeEditModalLabel">
+                    <i class="fas fa-edit me-2"></i>
+                    Joy tahrirlash
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="placeEditForm">
+                    <input type="hidden" id="editPlaceId">
+                    <div class="mb-3">
+                        <label for="editPlaceName" class="form-label">Joy nomi</label>
+                        <input type="text" class="form-control" id="editPlaceName" placeholder="Joy nomini kiriting"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPlaceHall" class="form-label">Zal</label>
+                        <select class="form-select" id="editPlaceHall" required>
+                            <option value="">Zalni tanlang</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editPlaceCapacity" class="form-label">Sig'imi (kishilik)</label>
+                        <input type="number" class="form-control numpad-input" id="editPlaceCapacity"
+                            data-numpad-id="editPlaceCapacityNumPad" placeholder="Sig'imini kiriting" min="1" max="20"
+                            required readonly>
+
+                        <!-- Numpad -->
+                        <div class="num-pad-modal mt-3" id="editPlaceCapacityNumPad" style="display: none;">
+                            <div class="row g-2 mb-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '7')">7</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '8')">8</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '9')">9</button>
+                                </div>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '4')">4</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '5')">5</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '6')">6</button>
+                                </div>
+                            </div>
+                            <div class="row g-2 mb-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '1')">1</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '2')">2</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '3')">3</button>
+                                </div>
+                            </div>
+                            <div class="row g-2">
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                        onclick="addToNumpad('editPlaceCapacity', '0')">0</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                        onclick="deleteLastDigitNumpad('editPlaceCapacity')">⌫</button>
+                                </div>
+                                <div class="col-4">
+                                    <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                        onclick="clearNumpad('editPlaceCapacity')">C</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <p class="form-label"> To'lov turi </p>
+                        <button type="button" class="btn btn-outline-primary" id="editFreePaymentBtn">
+                            <i class="fas fa-check"></i> Bepul
+                        </button>
+                        <button type="button" class="btn btn-outline-primary" id="editPaidPaymentBtn">
+                            <i class="fas fa-money-bill"></i> To'lovli
+                        </button>
+                        <div class="edit-hidden-div row g-3 mt-1">
+                            <div class="col-6">
+                                <label for="editPlacePrice" class="form-label">Narxi</label>
+                                <input type="number" class="form-control numpad-input" id="editPlacePrice"
+                                    data-numpad-id="editPlacePriceNumPad" placeholder="Narxi kiriting" min="0" readonly>
+                                <!-- Numpad -->
+                                <div class="num-pad-modal mt-3" id="editPlacePriceNumPad" style="display: none;">
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '7')">7</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '8')">8</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '9')">9</button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '4')">4</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '5')">5</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '6')">6</button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2 mb-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '1')">1</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '2')">2</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '3')">3</button>
+                                        </div>
+                                    </div>
+                                    <div class="row g-2">
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                                onclick="addToNumpad('editPlacePrice', '0')">0</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                                onclick="deleteLastDigitNumpad('editPlacePrice')">⌫</button>
+                                        </div>
+                                        <div class="col-4">
+                                            <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                                onclick="clearNumpad('editPlacePrice')">C</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <label for="editPlacePriceType" class="form-label">Tur</label>
+                                <select class="form-select" id="editPlacePriceType">
+                                    <option value="percentage">Buyurtmadan foiz %</option>
+                                    <option value="amount">Fiksal summa</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- <div class="mb-3">
+                      <label for="editPlaceIcon" class="form-label">Ikonka</label>
+                      <select class="form-select" id="editPlaceIcon">
+                          <option value="chair">Stol (fas fa-chair)</option>
+                          <option value="users">Guruh (fas fa-users)</option>
+                          <option value="couch">Divan (fas fa-couch)</option>
+                          <option value="bed">Yotoq (fas fa-bed)</option>
+                          <option value="table">Stol (fas fa-table)</option>
+                      </select>
+                  </div> -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger me-auto" onclick="openPlaceDeleteConfirm()">
+                    <i class="fas fa-trash me-2"></i>
+                    Joyni o'chirish
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-primary" onclick="savePlaceChanges()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Place Delete Confirm Modal -->
+<div class="modal fade" id="placeDeleteConfirmModal" tabindex="-1" aria-labelledby="placeDeleteConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-danger">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="placeDeleteConfirmModalLabel">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    O'chirishni tasdiqlash
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning mb-0" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <span>
+                        <p>Diqqat ! Joyga bog'langan barcha buyurtma ma'lumotlari o'chib ketadi!</p>
+                        <strong id="confirmPlaceDeleteName"></strong> joyini o'chirishni tasdiqlang. Ushbu amalni
+                        qaytarib bo'lmaydi.
+                    </span>
+                </div>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="confirmPlaceDeleteCheckbox">
+                    <label class="form-check-label" for="confirmPlaceDeleteCheckbox">
+                        O'chirishni tasdiqlayman
+                    </label>
+                </div>
+                <input type="hidden" id="confirmDeletePlaceId">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ortga</button>
+                <button type="button" class="btn btn-danger" id="confirmPlaceDeleteBtn" onclick="deletePlace()"
+                    disabled>
+                    <i class="fas fa-trash me-2"></i>
+                    O'chirish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Statistika modal -->
+<div class="modal fade" id="statsModal" tabindex="-1" aria-labelledby="statsModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-info text-white">
+                <h5 class="modal-title" id="statsModalLabel">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Joylar statistikasi
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="card bg-primary text-white mb-3">
+                            <div class="card-body text-center">
+                                <h3 id="totalPlaces">0</h3>
+                                <p class="mb-0">Jami joylar</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card bg-success text-white mb-3">
+                            <div class="card-body text-center">
+                                <h3 id="totalCapacity">0</h3>
+                                <p class="mb-0">Jami sig'im</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h6 class="mt-3">Zallar bo'yicha:</h6>
+                <div id="hallStats">
+                    <!-- Statistika dinamik yuklanadi -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Yopish</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CSV import modal -->
+<div class="modal fade" id="importModal" tabindex="-1" aria-labelledby="importModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-dark">
+                <h5 class="modal-title" id="importModalLabel">
+                    <i class="fas fa-upload me-2"></i>
+                    CSV fayl import qilish
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-info">
+                    <i class="fas fa-info-circle me-2"></i>
+                    CSV fayl quyidagi formatda bo'lishi kerak: Joy nomi,Zal,Sig'imi
+                </div>
+
+                <div class="mb-3">
+                    <label for="csvFile" class="form-label">CSV fayl tanlang</label>
+                    <input type="file" class="form-control" id="csvFile" accept=".csv"
+                        onchange="handleCSVImport(this.files[0])">
+                </div>
+
+                <div class="mb-3">
+                    <a href="#" onclick="downloadSampleCSV()" class="btn btn-outline-info btn-sm">
+                        <i class="fas fa-download me-1"></i>Namuna CSV yuklab olish
+                    </a>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="/assets/css/halls.css">
+<style>
+    .halls-scroll-container {
+        display: flex;
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        padding: 0.5rem 0;
+        scrollbar-width: none;
+        /* Firefox */
+        -ms-overflow-style: none;
+        /* Internet Explorer 10+ */
+    }
+
+    .halls-scroll-container::-webkit-scrollbar {
+        display: none;
+        /* WebKit */
+    }
+
+    .halls-scroll-container .btn,
+    .halls-scroll-container .d-flex {
+        flex-shrink: 0;
+        margin-right: 0.5rem;
+        white-space: nowrap;
+    }
+
+    .hall-button-scroll {
+        /* display: flex; */
+        gap: 0.5rem;
+        /* margin:10px; */
+        /* overflow-x: auto; */
+        padding-bottom: 0.25rem;
+        -ms-overflow-style: none;
+        /* IE va Edge */
+        scrollbar-width: none;
+        /* Firefox */
+    }
+
+    .hall-button-scroll::-webkit-scrollbar {
+        display: none;
+        /* WebKit */
+    }
+
+    .hall-select-btn {
+        margin: 5px;
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+
+    .halls-scroll-container .btn:last-child,
+    .halls-scroll-container .d-flex:last-child {
+        margin-right: 0;
+    }
+
+    /* To'lov turi tugmalari uchun stillar */
+    .hidden-div {
+        display: none;
+        transition: all 0.3s ease;
+    }
+
+    .hidden-div.show {
+        display: flex;
+    }
+
+    /* To'lov turi tugmalari uchun active holat */
+    .btn-outline-primary.active {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+        color: white;
+    }
+
+    .btn-outline-primary.active:hover {
+        background-color: #0b5ed7;
+        border-color: #0a58ca;
+        color: white;
+    }
+</style>
+
+
+
+
+<script>
+   
+</script>

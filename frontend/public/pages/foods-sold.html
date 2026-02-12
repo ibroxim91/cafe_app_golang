@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+
+{% block title %}Sotilgan ovqatlar - Kitchen Management{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="/static/css/reports.css">
+<style>
+    .card-header{
+        background: none !important;
+        color:black !important;
+    }
+    @media print {
+        .no-print {
+            display: none !important;
+        }
+    }
+</style>
+
+<div class="container-fluid px-4" style="margin-top: 30px;">
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="">
+                            <i class="fas fa-utensils me-2"></i> Sotilgan ovqatlar: <span id="totalFoodsSum">0</span>
+                        </h5>
+                        <h5 id="filterDate"></h5>
+                        <h5 id="filterFood"></h5>
+                    </div>
+                    <div>
+                        <button class="btn btn-primary btn-sm" id="generatePdf">
+                            <i class="fas fa-file-pdf me-1"></i> PDF
+                        </button>
+                        <button class="btn btn-primary btn-sm" id="print">
+                            <i class="fas fa-print me-1"></i> Chop etish
+                        </button>
+                    </div>
+                </div>
+                <div class="card-body">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Filter: floating button + modal -->
+    <button type="button" class="btn btn-primary filter-fab" data-bs-toggle="modal" data-bs-target="#filterModal" aria-label="Filtrlarni ochish">
+        <i class="fas fa-filter"></i>
+    </button>
+
+    <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="filterModalLabel"><i class="fas fa-filter me-2"></i>Hisobotlarni filtrlash</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label for="startDate" class="form-label">Sana</label>
+                                <input type="date" class="form-control" id="startDate" value="">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="endDate" class="form-label">Tugash sanasi</label>
+                                <input type="date" class="form-control" id="endDate" value="">
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="foodFilter" class="form-label">Ovqat</label>
+                                <select class="form-select" id="foodFilter" x-data="{ foods: [] }" x-init="async () => { const res = await axios.get('{{ api_url }}/api/foods/'); foods = res.data || []; }">
+                                    <option value="0" selected>Barcha ovqatlar</option>
+                                    <template x-for="food in foods" :key="food.id">
+                                        <option :value="food.id" x-text="food.name"></option>
+                                    </template>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12 mb-3 d-flex align-items-end">
+                                <button type="submit" class="btn btn-primary me-2">
+                                    <i class="fas fa-search me-1"></i>
+                                    Qidirish
+                                </button>
+                                <button type="reset" class="btn btn-outline-secondary" data-bs-dismiss="modal">
+                                    <i class="fas fa-undo me-1"></i>
+                                    Tozalash
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sotilgan ovqatlar jadvali -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body p-0" id="foodsSoldTableBody">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0 table-compact">
+                            <thead>
+                                <tr>
+                                    <th style="width: 150px;">Ovqat nomi</th>
+                                    <th class="text-center" style="width: 120px;">Dona</th>
+                                    <th class="text-center" style="width: 120px;">Kg</th>
+                                    <th class="text-center" style="width: 160px;">Jami summa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="foodsSoldTable">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="row mt-4">
+                        <div class="col-12">
+                            <nav aria-label="Sotilgan ovqatlar pagination">
+                                <ul class="pagination justify-content-center" id="foodsPagination"></ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="printArea" style="display:none;"></div>
+<style>
+@media print {
+    body * { visibility: hidden; }
+    #printArea, #printArea * { visibility: visible; }
+    #printArea { position: absolute; left: 0; top: 0; width: 100%; }
+}
+</style>
+
+{% endblock %}
+
+{% block extra_css %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg=="
+crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+let food_name = '';
+
+document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('filterDate').innerHTML = ` <i class="fas fa-calendar-alt me-2"></i> Sana (Bugun): ${formatDateOnly(new Date().toISOString())}`;
+
+    // Food name capture
+    const foodSelect = document.getElementById('foodFilter');
+    if (foodSelect) {
+        foodSelect.addEventListener('change', function() {
+            food_name = foodSelect.options[foodSelect.selectedIndex]?.text || '';
+        });
+    }
+
+    // Filter form submit
+    document.querySelector('#filterModal form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const startDate = document.getElementById('startDate').value;
+        const endDate = document.getElementById('endDate').value;
+        const food_id = document.getElementById('foodFilter').value;
+
+        if (startDate) {
+            if (endDate) {
+                document.getElementById('filterDate').innerHTML = `<i class=\"fas fa-calendar-alt me-2\"></i> Sana : ${startDate} - ${endDate}`;
+            } else {
+                document.getElementById('filterDate').innerHTML = `<i class=\"fas fa-calendar-alt me-2\"></i> Sana : ${startDate}`;
+            }
+        }
+        if (food_name) {
+            document.getElementById('filterFood').innerHTML = `<i class=\"fas fa-utensils me-2\"></i>Ovqat : ${food_name}`;
+        }
+
+        window.reportFilters = { startDate, endDate, food_id };
+        loadPage(1);
+
+        const modal = bootstrap.Modal.getInstance(document.getElementById('filterModal'));
+        modal.hide();
+    });
+
+    // Filter reset
+    document.querySelector('#filterModal button[type="reset"]').addEventListener('click', function() {
+        window.reportFilters = { startDate: '', endDate: '', food_id: '' };
+        document.getElementById('filterFood').innerHTML = '';
+        loadPage(1);
+    });
+});
+
+const generatePdfBtn = document.getElementById('generatePdf');
+if (generatePdfBtn) {
+    generatePdfBtn.addEventListener('click', function() {
+        const target = document.getElementById('foodsSoldTableBody');
+        if (!target) return;
+        const opt = {
+            margin: [10, 10, 10, 10],
+            filename: `sotilgan_ovqatlar_${new Date().toISOString().slice(0,10)}.pdf`,
+            image: { type: 'jpeg', quality: 0.95 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().set(opt).from(target).save();
+    });
+}
+
+const printBtn = document.getElementById('print');
+if (printBtn) {
+    printBtn.addEventListener('click', function() {
+        const target = document.getElementById('foodsSoldTableBody');
+        const printArea = document.getElementById('printArea');
+        if (!target || !printArea) return;
+        printArea.innerHTML = target.innerHTML;
+        printArea.style.display = 'block';
+        window.print();
+        setTimeout(() => {
+            printArea.innerHTML = '';
+            printArea.style.display = 'none';
+        }, 100);
+    });
+}
+
+async function loadPage(page = 1) {
+    const filters = window.reportFilters || { startDate: '', endDate: '', food_id: '' };
+    const params = new URLSearchParams();
+    params.set('page', page);
+    if (filters.startDate) params.set('start_date', filters.startDate);
+    if (filters.endDate) params.set('end_date', filters.endDate);
+    if (filters.food_id && filters.food_id !== '0') params.set('food_id', filters.food_id);
+
+    try {
+        // Backend endpoint: implement accordingly
+        const res = await fetch(`{{ api_url }}/api/orders/foods-sold?${params.toString()}`);
+        const data = await res.json();
+        renderFoods(data || []);
+        renderPagination(data.page || 1, data.total_pages || 1);
+    } catch (err) {
+        console.error(err);
+    }
+}
+
+function renderPagination(page, totalPages) {
+    const pagination = document.getElementById('foodsPagination');
+    if (!pagination) return;
+    let html = '';
+    html += `
+        <li class="page-item${page === 1 ? ' disabled' : ''}">
+            <a class="page-link" href="#" data-page="${page - 1}">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </li>
+    `;
+    for (let i = 1; i <= totalPages; i++) {
+        html += `
+            <li class="page-item${i === page ? ' active' : ''}">
+                <a class="page-link" href="#" data-page="${i}">${i}</a>
+            </li>
+        `;
+    }
+    html += `
+        <li class="page-item${page === totalPages ? ' disabled' : ''}">
+            <a class="page-link" href="#" data-page="${page + 1}">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </li>
+    `;
+    pagination.innerHTML = html;
+    pagination.querySelectorAll('a.page-link').forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetPage = parseInt(this.getAttribute('data-page'));
+            if (!isNaN(targetPage) && targetPage >= 1 && targetPage <= totalPages && targetPage !== page) {
+                loadPage(targetPage);
+            }
+        });
+    });
+}
+
+function renderFoods(items) {
+    const tbody = document.getElementById('foodsSoldTable');
+    let html = '';
+    let totalSum = 0;
+    items.forEach(item => {
+        const name = item.food_name || '-';
+        const qty = item.sold_g || 0; // dona
+        const qty_summa = item.g_price || 0; // dona
+        const kg = item.sold_kg || 0; // kg
+        const kg_summa = item.kg_price || 0; // kg
+        const amount = parseInt(item.total_price || 0);
+        totalSum += amount;
+        html += `
+            <tr>
+                <td>${name} - ${item.food_price.toLocaleString()} so'm</td>
+                <td class="text-center">${qty} dona / ${qty_summa.toLocaleString()} so'm</td>
+                <td class="text-center">${kg} kg / ${kg_summa.toLocaleString()} so'm</td>
+                <td class="text-center"><strong class="text-success">${amount.toLocaleString()} so'm</strong></td>
+            </tr>
+        `;
+    });
+    tbody.innerHTML = html;
+    document.getElementById('totalFoodsSum').innerHTML = totalSum.toLocaleString() + " so'm";
+}
+
+function formatDateOnly(dateString) {
+    if (!dateString) return '';
+    try {
+        let date;
+        if (dateString.includes('T')) {
+            date = new Date(dateString);
+        } else {
+            date = new Date(dateString + 'T00:00:00');
+        }
+        const day = date.getDate().toString().padStart(2, '0');
+        const month = (date.getMonth() + 1).toString().padStart(2, '0');
+        const year = date.getFullYear();
+        return `${day}.${month}.${year}`;
+    } catch (error) {
+        return dateString;
+    }
+}
+
+// Initial load
+loadPage(1);
+</script>
+{% endblock %}
+
+

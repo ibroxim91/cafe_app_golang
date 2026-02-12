@@ -1,0 +1,172 @@
+
+
+
+<div class="salary-dashboard">
+    <!-- Page Header -->
+    <!-- <div class="page-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="page-title">
+                        <i class="fas fa-money-bill-wave me-3"></i>
+                        Offisant Maoshi
+                    </h1>
+                    <p class="page-subtitle">Offisantlar uchun komissiya va maosh belgilash</p>
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+    <div class="container">
+        <!-- Global Commission Settings -->
+        <div class="settings-card">
+            <h3 class="card-title">
+                <i class="fas fa-cog"></i>
+                Barcha uchun standart sozlamalar
+            </h3>
+            
+            <div id="globalSettingsAlert"></div>
+            
+            <form id="globalSettingsForm">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Komissiya Miqdori</label>
+                            <input type="number" class="form-control" id="globalAmount" 
+                                   placeholder="0" min="0" step="0.01" required>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">Komissiya Turi</label>
+                            <select class="form-select" id="globalType" required>
+                                <option value="procent">Foiz (%)</option>
+                                <option value="fixed">Fiksal summa</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="form-group">
+                            <label class="form-label">&nbsp;</label>
+                            <div>
+                                <button type="submit" class="btn btn-primary me-2">
+                                    <i class="fas fa-save me-2"></i>
+                                    Saqlash
+                                </button>
+                                <!-- <button type="button" class="btn btn-secondary" onclick="loadGlobalSettings()">
+                                    <i class="fas fa-refresh me-2"></i>
+                                    Yangilash
+                                </button> -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            
+            <div class="mt-1">
+                <small class="text-muted">
+                    <i class="fas fa-info-circle me-1"></i>
+                    Bu sozlamalar barcha offisantlar uchun standart komissiya bo'ladi. 
+                    Har bir offisant uchun alohida sozlamalar pastda mavjud.
+                </small>
+            </div>
+        </div>
+
+        <!-- Waiters List -->
+        <div class="waiter-list">
+            <h3 class="card-title">
+                <i class="fas fa-users"></i>
+                Offisantlar Ro'yxati
+            </h3>
+            
+            <div id="waitersLoading" class="loading" style="display:none;">
+                <i class="fas fa-spinner"></i>
+                <p class="mt-2">Offisantlar yuklanmoqda...</p>
+            </div>
+            
+            <div id="noWaiters" class="no-waiters" style="display:none;">
+                <i class="fas fa-user-slash"></i>
+                <h4>Offisantlar topilmadi</h4>
+                <p>Hozircha tizimda offisantlar mavjud emas</p>
+            </div>
+            
+            <div id="waitersList"></div>
+        </div>
+    </div>
+</div>
+
+<!-- Individual Salary Modal -->
+<div class="modal fade" id="salaryModal" tabindex="-1" aria-labelledby="salaryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="salaryModalLabel">
+                    <i class="fas fa-user-edit me-2"></i>
+                    Shaxsiy Maosh Sozlamalari
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div id="salaryModalAlert"></div>
+                
+                <form id="individualSalaryForm">
+                    <input type="hidden" id="waiterId">
+                    
+                    <div class="row mb-3">
+                        <div class="col-12">
+                            <h6 id="waiterName" class="text-primary mb-3"></h6>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Komissiya Miqdori</label>
+                                <input type="number" class="form-control" id="individualAmount" 
+                                       placeholder="0" min="0" step="0.01" required>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label class="form-label">Komissiya Turi</label>
+                                <select class="form-select" id="individualType" required>
+                                    <option value="procent">Foiz (%)</option>
+                                    <option value="fixed">Fiksal Summa </option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-12">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <input type="checkbox" id="useGlobalSettings" class="form-check-input me-2">
+                                    Umumiy sozlamalardan foydalanish
+                                </label>
+                                <small class="form-text text-muted">
+                                    Belgilansa, bu offisant uchun umumiy sozlamalar qo'llaniladi
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-2"></i>
+                    Yopish
+                </button>
+                <button type="button" class="btn btn-primary" onclick="saveIndividualSalary()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+

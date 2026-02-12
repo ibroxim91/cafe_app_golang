@@ -1,0 +1,419 @@
+ .food-card {
+     position: relative;
+     min-height: 150px;
+     /* height: 200px; */
+     /* background-image: url('/assets/images/default-food.jpg'); */
+     /* dinamik rasm uchun JS orqali o‘zgartiriladi */
+     background-size: cover;
+     background-position: center;
+     background-repeat: no-repeat;
+     border-radius: 8px;
+     overflow: hidden;
+     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+     transition: transform 0.2s ease;
+ }
+
+ .food-card:hover {
+     transform: scale(1.02);
+ }
+
+ /* Status ranglari */
+ .bg-danger-card {
+     background-color: rgba(220, 53, 69, 0.2);
+ }
+
+ .bg-warning-card {
+     background-color: rgba(255, 193, 7, 0.2);
+ }
+
+ .bg-secondary-card {
+     background-color: rgba(108, 117, 125, 0.2);
+ }
+
+ /* Pastki oq blok */
+ .food-card .card-body {
+     position: absolute;
+     bottom: 0;
+     left: 0;
+     width: 100%;
+     background: white;
+     padding: 15px 5px;
+     z-index: 2;
+     height: 40%;
+     border-top: 1px solid #ddd;
+ }
+
+ /* Status badge */
+ .food-card .badge {
+     font-size: 12px;
+     padding: 4px 6px;
+ }
+
+ /* Taom nomi */
+ .food-card .card-title {
+     font-size: 16px;
+     font-weight: 600;
+     margin-bottom: 4px;
+ }
+
+ /* Narx */
+ .food-card h4 {
+     font-size: 15px;
+     font-weight: bold;
+     color: #28a745;
+     margin-bottom: 0;
+ }
+
+ .food-image {
+     height: 100px;
+     background-position: center;
+     background-size: 60%;
+     background-repeat: no-repeat;
+ }
+
+ .food-status {
+     position: absolute;
+     top: 0;
+     right: 0;
+ }
+
+ .categories-scroll-container {
+     display: flex;
+     overflow-x: auto;
+     overflow-y: hidden;
+     white-space: nowrap;
+     padding: 0.5rem;
+     scrollbar-width: none;
+     /* Firefox */
+     -ms-overflow-style: none;
+     /* Internet Explorer 10+ */
+ }
+
+ .categories-scroll-container::-webkit-scrollbar {
+     display: none;
+     /* WebKit */
+ }
+
+ .categories-scroll-container .btn {
+     flex-shrink: 0;
+     margin-right: 0.5rem;
+     white-space: nowrap;
+ }
+
+ .categories-scroll-container .btn:last-child {
+     margin-right: 0;
+ }
+
+ .bg-success-card {
+     background-color: #98dabb;
+ }
+
+ .bg-danger-card {
+     background-color: #df8c95;
+ }
+
+ .bg-warning-card {
+     background-color: #e6d39b;
+ }
+
+ .bg-secondary-card {
+     background-color: #929ba3;
+ }
+
+ .food-image {
+     width: 100%;
+     height: 100px;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     background-position: center;
+     background-size: cover;
+     background-repeat: no-repeat;
+     overflow: hidden;
+ }
+
+ .food-image img {
+     max-width: 100%;
+     max-height: 100%;
+     object-fit: contain;
+     /* proporsiyani saqlaydi */
+     display: block;
+     margin-bottom: 5px;
+ }
+
+ .category-name {
+     padding: 5px !important;
+ }
+
+ .category-scroll {
+     display: flex;
+     flex-wrap: nowrap;
+     /* ❗️ Bitta qatorda qolishi uchun */
+     gap: 0.5rem;
+     overflow-x: auto;
+     /* ❗️ Gorizontal scroll */
+     overflow-y: hidden;
+     /* Vertikal scrollni o'chirish */
+     padding-bottom: 4px;
+     /* Scroll yashirilgan bo'lsa ham joy qoldirish */
+     scrollbar-width: none;
+     /* Firefox uchun scrollni yashirish */
+     -ms-overflow-style: none;
+     /* IE 10+ uchun scrollni yashirish */
+     width: 100%;
+     /* Ota elementning to'liq kengligini egallash */
+     max-width: 100%;
+     /* Maksimal kenglikni cheklash */
+ }
+
+ .category-scroll::-webkit-scrollbar {
+     display: none;
+     /* Chrome/Safari uchun scrollni yashirish */
+ }
+
+ .category-scroll .btn {
+     flex-shrink: 0;
+     /* Buttonlar kichrayib ketmasligi uchun */
+     white-space: nowrap;
+     /* Matn bitta qatorda qolishi uchun */
+ }
+
+ /* Modal ichidagi kategoriyalar uchun scroll */
+ .modal-body .category-scroll {
+     max-width: 100%;
+     overflow-x: auto;
+     overflow-y: hidden;
+     -webkit-overflow-scrolling: touch;
+     /* iOS uchun smooth scroll */
+ }
+
+ .custom-numpad {
+     position: fixed;
+     z-index: 2050;
+     background-color: #ffffff;
+     border: 1px solid #dee2e6;
+     border-radius: 0.75rem;
+     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+     padding: 0.75rem;
+     width: 230px;
+     max-width: calc(100% - 2rem);
+     user-select: none;
+ }
+
+ .custom-numpad .numpad-row {
+     display: flex;
+     gap: 0.5rem;
+     margin-bottom: 0.5rem;
+ }
+
+ .custom-numpad .numpad-row:last-child {
+     margin-bottom: 0;
+ }
+
+ .numpad-btn {
+     flex: 1;
+     border: 1px solid #ced4da;
+     border-radius: 0.5rem;
+     background-color: #f8f9fa;
+     padding: 0.65rem 0;
+     font-weight: 600;
+     font-size: 1.05rem;
+     line-height: 1;
+     transition: all 0.15s ease;
+     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+ }
+
+ .numpad-btn[data-action="clear"] {
+     font-size: 0.95rem;
+ }
+
+ .numpad-btn:focus {
+     outline: none;
+     box-shadow: 0 0 0 0.2rem rgba(25, 135, 84, 0.15);
+ }
+
+ .numpad-btn:hover {
+     background-color: #e9ecef;
+ }
+
+ .numpad-btn:active {
+     transform: scale(0.95);
+     box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.15);
+ }
+
+ .food-card {
+     cursor: pointer;
+     transition: transform 0.2s ease, box-shadow 0.2s ease;
+     border: 2px solid transparent;
+ }
+
+ .food-card:hover {
+     transform: translateY(-3px);
+     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+     border-color: #007bff;
+ }
+
+ .list-group-item {
+     transition: all 0.3s ease;
+ }
+
+ .list-group-item:hover {
+     background-color: #f8f9fa;
+ }
+
+ .btn-group .btn {
+     padding: 0.25rem 0.5rem;
+     font-size: 0.75rem;
+ }
+
+ .badge {
+     font-size: 0.75rem;
+ }
+
+ /* Status buttonlari uchun stillar */
+ .status-option {
+     font-size: 0.9rem;
+     padding: 0.75rem 0.5rem;
+     border: 2px solid;
+     transition: all 0.3s ease;
+     font-weight: 500;
+ }
+
+ .status-option:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+ }
+
+ .status-option.active {
+     transform: translateY(-2px);
+     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+ }
+
+ /* Status badge va button stillari */
+ .badge {
+     font-size: 0.75rem;
+     padding: 0.5rem 0.75rem;
+ }
+
+ .btn-outline-secondary {
+     font-size: 0.75rem;
+     padding: 0.5rem 0.75rem;
+     border-radius: 20px;
+ }
+
+ /* Edit/Delete buttonlari uchun */
+ .position-absolute .btn-group {
+     opacity: 0;
+     transition: opacity 0.3s ease;
+ }
+
+ .food-card:hover .position-absolute .btn-group {
+     opacity: 1;
+ }
+
+ /* Status buttonlari responsive */
+ @media (max-width: 768px) {
+     .status-btn {
+         font-size: 0.6rem;
+         padding: 0.2rem 0.4rem;
+     }
+ }
+
+ /* Kategoriya buttonlari uchun stillar */
+ .d-flex.flex-wrap .btn {
+     position: relative;
+     transition: all 0.3s ease;
+ }
+
+ .d-flex.flex-wrap .btn:hover {
+     transform: translateY(-2px);
+     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+ }
+
+ .d-flex.flex-wrap .btn .btn-group {
+     opacity: 0;
+     transition: opacity 0.3s ease;
+ }
+
+ .d-flex.flex-wrap .btn:hover .btn-group {
+     opacity: 1;
+ }
+
+ .d-flex.flex-wrap .btn .btn-group .btn {
+     padding: 0.1rem 0.3rem;
+     font-size: 0.7rem;
+     border: none;
+     background: transparent;
+ }
+
+ .d-flex.flex-wrap .btn .btn-group .btn:hover {
+     background-color: rgba(255, 255, 255, 0.2);
+     transform: none;
+     box-shadow: none;
+ }
+
+ /* Kategoriya buttonlari uchun long press stillar */
+ .d-flex.flex-wrap .btn {
+     position: relative;
+     user-select: none;
+     -webkit-user-select: none;
+     -moz-user-select: none;
+     -ms-user-select: none;
+     -webkit-touch-callout: none;
+     -webkit-tap-highlight-color: transparent;
+     outline: none;
+ }
+
+ .d-flex.flex-wrap .btn:active {
+     transform: scale(0.95);
+     opacity: 0.8;
+ }
+
+ .d-flex.flex-wrap .btn.long-press {
+     transform: scale(1.05) !important;
+     box-shadow: 0 0 20px rgba(23, 162, 184, 0.5) !important;
+     z-index: 1000;
+ }
+
+ /* Long press animation */
+ @keyframes categoryLongPressPulse {
+     0% {
+         transform: scale(1);
+         box-shadow: 0 0 0 0 rgba(23, 162, 184, 0.7);
+     }
+
+     70% {
+         transform: scale(1.05);
+         box-shadow: 0 0 0 10px rgba(23, 162, 184, 0);
+     }
+
+     100% {
+         transform: scale(1.05);
+         box-shadow: 0 0 0 0 rgba(23, 162, 184, 0);
+     }
+ }
+
+ .d-flex.flex-wrap .btn.long-press-animation {
+     animation: categoryLongPressPulse 0.6s ease-out;
+ }
+
+ /* Context menu o'chirish */
+ .d-flex.flex-wrap .btn {
+     -webkit-touch-callout: none !important;
+     -webkit-user-select: none !important;
+     -khtml-user-select: none !important;
+     -moz-user-select: none !important;
+     -ms-user-select: none !important;
+     user-select: none !important;
+     -webkit-tap-highlight-color: transparent !important;
+ }
+
+ .d-flex.flex-wrap .btn:focus {
+     outline: none;
+     box-shadow: none;
+ }
+
+ .d-flex.flex-wrap .btn:active {
+     outline: none;
+     box-shadow: none;
+ }

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xatolik</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="/static/images/favicon.ico" type="image/x-icon">
+
+    <!-- Bootstrap CSS -->
+    <link href="/static/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="/static/css/font-awesome.min.css">
+
+    <style>
+        body {
+            background-color: #f0f2f5;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .block-card {
+            max-width: 500px;
+            width: 90%;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            background: white;
+            text-align: center;
+        }
+
+        .card-header-custom {
+            background: #e74c3c;
+            padding: 2rem;
+            color: white;
+        }
+
+        .icon-circle {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto;
+        }
+
+        .icon-circle i {
+            font-size: 40px;
+        }
+
+        .card-body-custom {
+            padding: 2.5rem;
+        }
+
+        .card-title {
+            color: #2c3e50;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .card-text {
+            color: #7f8c8d;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .contact-box {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 0;
+            /* Removed bottom margin as there is no button below */
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            color: #34495e;
+            font-weight: 500;
+        }
+
+        .contact-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-item i {
+            width: 35px;
+            height: 35px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #e74c3c;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+        }
+
+        a {
+            text-decoration: none;
+            color: #34495e;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="block-card">
+        <div class="card-header-custom">
+            <div class="icon-circle">
+                <i class="fas fa-ban"></i>
+            </div>
+        </div>
+        <div class="card-body-custom">
+            <h2 class="card-title">Xatolik</h2>
+            <p class="card-text">
+                Bu dastur allaqachon boshqa qurilmada aktivlashtrilgan. Siz bu dasturdan foydalana olmaysiz!
+            </p>
+
+            <div class="contact-box">
+                <div class="contact-item">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>+998 90 123 45 67</span>
+                </div>
+                <div class="contact-item">
+                    <p style="display: inline-flex; align-items: center;">
+                        <i class="fa fa-envelope" aria-hidden="true"></i>
+                        <span>Telegram: @admin_telegram</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="/static/js/bootstrap.js"></script>
+</body>
+
+</html>

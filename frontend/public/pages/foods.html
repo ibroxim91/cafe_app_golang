@@ -1,0 +1,753 @@
+<link rel="stylesheet" href="/assets/css/foods.css">
+<!-- Page Header -->
+<div class="page-header" style="padding: 1rem !important; margin-bottom: 5px !important; margin-top:15px;">
+    <div class="container-fluid px-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <!-- <h3 class="page-title">
+                    <i class="fas fa-utensils me-2"></i>
+                    Taomlar boshqaruvi
+                </h3>
+                <p class="page-subtitle">
+                    Taomlar va kategoriyalarni boshqarish
+                </p> -->
+            </div>
+            <div class="col-auto">
+                <button class="btn btn-success me-2" onclick="openAddFoodModal()">
+                    <i class="fas fa-plus me-2"></i>
+                    Yangi taom qo'shish
+                </button>
+                <button class="btn btn-primary" onclick="openAddCategoryModal()">
+                    <i class="fas fa-tags me-2"></i>
+                    Yangi kategoriya
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid px-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <!-- <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-tags me-2"></i>
+                        Taom kategoriyalari
+                    </h6>
+                </div> -->
+                <div class="card-body p-0">
+                    <div class="categories-scroll-container" id="categoriesContainer">
+                        <!-- Kategoriyalar JavaScript orqali dinamik yuklanadi -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Chap tomonda - Kategoriyalar (col-3) -->
+
+
+        <!-- O'ng tomonda - Taomlar (col-9) -->
+        <div class="col-lg-12 mb-4">
+            <div class="card">
+                <!-- <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-utensils me-2"></i>
+                        Taomlar ro'yxati
+                    </h5>
+                </div> -->
+                <div class="card-body">
+                    <!-- Taomlar grid - dinamik yuklanadi -->
+                    <div class="row g-3" id="foodsContainer">
+                        <!-- Taomlar dinamik yuklanadi -->
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Yangi taom qo'shish modal -->
+<div class="modal fade" id="addFoodModal" tabindex="-1" aria-labelledby="addFoodModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-success text-white">
+                <h5 class="modal-title" id="addFoodModalLabel">
+                    <i class="fas fa-plus me-2"></i>
+                    Yangi taom qo'shish
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addFoodForm">
+                    <div class="mb-3">
+                        <label for="newFoodName" class="form-label">Taom nomi</label>
+                        <input type="text" class="form-control" id="newFoodName" placeholder="Taom nomini kiriting"
+                            required>
+                    </div>
+                    <input type="hidden" name="" id="newFoodCategoryValue">
+                    <div class="mb-3">
+                        <label for="newFoodCategory" class="form-label">Kategoriya</label>
+                        <div id="newFoodCategory" class="category-scroll">
+                            <!-- <option value="">Kategoriyani tanlang</option> -->
+                            <!-- Kategoriyalar JS orqali yuklanadi -->
+                        </div>
+                    </div>
+                    <div class="mb-3 d-flex gap-1">
+                        <div class="col-6">
+                            <label for="newFoodPrice" class="form-label">Narxi (Porsiya)</label>
+                            <input type="number" class="form-control numpad-input" id="newFoodPrice"
+                                data-numpad-id="newFoodPriceNumPad" placeholder="Narxni kiriting" step="1000" required
+                                readonly>
+
+                            <!-- Numpad -->
+                            <div class="num-pad-modal mt-3" id="newFoodPriceNumPad" style="display: none;">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '7')">7</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '8')">8</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '9')">9</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '4')">4</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '5')">5</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '6')">6</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '1')">1</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '2')">2</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '3')">3</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPrice', '0')">0</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                            onclick="deleteLastDigitNumpadPrice('newFoodPrice')">⌫</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                            onclick="clearNumpadPrice('newFoodPrice')">C</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <label for="newFoodPriceKg" class="form-label">Narxi (KG ixtiyoriy)</label>
+                            <input type="number" class="form-control numpad-input" id="newFoodPriceKg"
+                                data-numpad-id="newFoodPriceKgNumPad" placeholder="Narxni kiriting" step="1000"
+                                readonly>
+
+                            <!-- Numpad -->
+                            <div class="num-pad-modal mt-3" id="newFoodPriceKgNumPad" style="display: none;">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '7')">7</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '8')">8</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '9')">9</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '4')">4</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '5')">5</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '6')">6</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '1')">1</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '2')">2</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '3')">3</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('newFoodPriceKg', '0')">0</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                            onclick="deleteLastDigitNumpadPrice('newFoodPriceKg')">⌫</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                            onclick="clearNumpadPrice('newFoodPriceKg')">C</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newFoodImage" class="form-label">Rasm (ixtiyoriy)</label>
+                        <input type="file" class="form-control" id="newFoodImage" accept="image/*">
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="newFoodDescription" class="form-label">Tavsif (ixtiyoriy)</label>
+                        <textarea class="form-control" id="newFoodDescription" rows="2"
+                            placeholder="Qisqacha tavsif..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-success" onclick="addNewFood()">Saqlash</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="customNumpad" class="custom-numpad d-none">
+    <div class="numpad-row">
+        <button type="button" class="numpad-btn" data-value="1">1</button>
+        <button type="button" class="numpad-btn" data-value="2">2</button>
+        <button type="button" class="numpad-btn" data-value="3">3</button>
+    </div>
+    <div class="numpad-row">
+        <button type="button" class="numpad-btn" data-value="4">4</button>
+        <button type="button" class="numpad-btn" data-value="5">5</button>
+        <button type="button" class="numpad-btn" data-value="6">6</button>
+    </div>
+    <div class="numpad-row">
+        <button type="button" class="numpad-btn" data-value="7">7</button>
+        <button type="button" class="numpad-btn" data-value="8">8</button>
+        <button type="button" class="numpad-btn" data-value="9">9</button>
+    </div>
+    <div class="numpad-row">
+        <button type="button" class="numpad-btn" data-action="clear">Tozalash</button>
+        <button type="button" class="numpad-btn" data-value="0">0</button>
+        <button type="button" class="numpad-btn" data-action="backspace">
+            <i class="fas fa-backspace"></i>
+        </button>
+    </div>
+</div>
+
+<!-- Taom tahrirlash modal -->
+<div class="modal fade" id="editFoodModal" tabindex="-1" aria-labelledby="editFoodModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-white">
+                <h5 class="modal-title" id="editFoodModalLabel">
+                    <i class="fas fa-edit me-2"></i>
+                    Taomni tahrirlash
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editFoodForm">
+                    <input type="hidden" id="editFoodId">
+
+                    <div class="mb-3">
+                        <label for="editFoodName" class="form-label">Taom nomi</label>
+                        <input type="text" class="form-control" id="editFoodName" placeholder="Taom nomini kiriting"
+                            required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Kategoriya</label>
+                        <input type="hidden" id="editFoodCategoryValue">
+                        <div id="editFoodCategory" class="category-scroll">
+                            <!-- Kategoriyalar JS orqali yuklanadi -->
+                        </div>
+                    </div>
+                    <div class="mb-3 d-flex gap-1">
+                        <div class="col-6">
+                            <label for="editFoodPrice" class="form-label">Narxi</label>
+                            <input type="number" class="form-control numpad-input" id="editFoodPrice"
+                                data-numpad-id="editFoodPriceNumPad" placeholder="Narxni kiriting" step="1000" required
+                                readonly>
+
+                            <!-- Numpad -->
+                            <div class="num-pad-modal mt-3" id="editFoodPriceNumPad" style="display: none;">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '7')">7</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '8')">8</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '9')">9</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '4')">4</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '5')">5</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '6')">6</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '1')">1</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '2')">2</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '3')">3</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPrice', '0')">0</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                            onclick="deleteLastDigitNumpadPrice('editFoodPrice')">⌫</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                            onclick="clearNumpadPrice('editFoodPrice')">C</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <label for="editFoodPriceKg" class="form-label">Narxi (KG)</label>
+                            <input type="number" class="form-control numpad-input" id="editFoodPriceKg"
+                                data-numpad-id="editFoodPriceKgNumPad" placeholder="Narxni KG kiriting" step="1000"
+                                readonly>
+
+                            <!-- Numpad -->
+                            <div class="num-pad-modal mt-3" id="editFoodPriceKgNumPad" style="display: none;">
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '7')">7</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '8')">8</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '9')">9</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '4')">4</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '5')">5</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '6')">6</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2 mb-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '1')">1</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '2')">2</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '3')">3</button>
+                                    </div>
+                                </div>
+                                <div class="row g-2">
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-secondary btn-lg w-100"
+                                            onclick="addToNumpadPrice('editFoodPriceKg', '0')">0</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                            onclick="deleteLastDigitNumpadPrice('editFoodPriceKg')">⌫</button>
+                                    </div>
+                                    <div class="col-4">
+                                        <button type="button" class="btn btn-outline-danger btn-lg w-100"
+                                            onclick="clearNumpadPrice('editFoodPriceKg')">C</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editFoodDescription" class="form-label">Tavsif (ixtiyoriy)</label>
+                        <textarea class="form-control" id="editFoodDescription" rows="2"
+                            placeholder="Qisqacha tavsif..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label for="editFoodImage" class="form-label">Rasmi</label>
+                        <img src="" id="currentImage" style="width: 50px;" alt="">
+                        <input type="file" class="form-control" id="editFoodImage" placeholder="Narxni KG kiriting"
+                            step="1000">
+                    </div>
+                    <!-- <div class="mb-3">
+                        <label for="editFoodStatus" class="form-label">Status</label>
+                        <select class="form-select" id="editFoodStatus" required>
+                            <option value="available">Mavjud</option>
+                            <option value="unavailable">Mavjud emas</option>
+                            <option value="preparing">Tayyorlanmoqda</option>
+                            <option value="out_of_stock">Tugadi</option>
+                        </select>
+                    </div> -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger me-auto" onclick="openFoodDeleteConfirm('modal')">
+                    <i class="fas fa-trash me-2"></i>
+                    O'chirish
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-warning" onclick="saveFoodChanges()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Taom statusi boshqaruvi modal -->
+<div class="modal fade" id="statusModal" tabindex="-1" aria-labelledby="statusModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="statusModalLabel">
+                    <i class="fas fa-edit me-2"></i>
+                    Taom statusini o'zgartirish
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="text-center mb-4">
+                    <h6 id="modalFoodName" class="text-primary fw-bold"></h6>
+                    <p class="text-muted mb-0" id="modalFoodPrice"></p>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-6">
+                        <button class="btn btn-outline-success w-100 status-option" data-status="active"
+                            onclick="selectStatus('active')">
+                            <i class="fas fa-check me-2"></i>
+                            Mavjud
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-danger w-100 status-option" data-status="today_not"
+                            onclick="selectStatus('today_not')">
+                            <i class="fas fa-times me-2"></i>
+                            Tugadi
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-warning w-100 status-option" data-status="over"
+                            onclick="selectStatus('over')">
+                            <i class="fas fa-clock me-2"></i>
+                            Bugun yo'q
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button class="btn btn-outline-secondary w-100 status-option" data-status="not_active"
+                            onclick="selectStatus('not_active')">
+                            <i class="fas fa-exclamation-triangle me-2"></i>
+                            Mavjud emas
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Edit va Delete tugmalari -->
+                <div class="row g-2">
+                    <div class="col-6">
+                        <button type="button" class="btn btn-warning w-100" onclick="editFoodFromStatusModal()">
+                            <i class="fas fa-edit me-2"></i>
+                            Tahrirlash
+                        </button>
+                    </div>
+                    <div class="col-6">
+                        <button type="button" class="btn btn-danger w-100" onclick="openFoodDeleteConfirm('status')">
+                            <i class="fas fa-trash me-2"></i>
+                            O'chirish
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-primary" onclick="saveStatus()">
+                    <i class="fas fa-save me-2"></i>
+                    Statusni saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Food Delete Confirm Modal -->
+<div class="modal fade" id="foodDeleteConfirmModal" tabindex="-1" aria-labelledby="foodDeleteConfirmModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-danger">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="foodDeleteConfirmModalLabel">
+                    <i class="fas fa-exclamation-triangle me-2"></i>
+                    O'chirishni tasdiqlash
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="alert alert-warning" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>
+                    <span>
+                        <p>Diqqat! Taomga bog'langan buyurtmalar mavjud bo'lsa buyurtmalar xam o'chiriladi</p>
+                        <strong id="foodDeleteConfirmName"></strong> taomini o'chirishni tasdiqlang.
+                        Ushbu amalni qaytarib bo'lmaydi
+                    </span>
+                </div>
+                <div class="form-check mt-3">
+                    <input class="form-check-input" type="checkbox" id="foodDeleteConfirmCheckbox">
+                    <label class="form-check-label" for="foodDeleteConfirmCheckbox">
+                        O'chirishni tasdiqlayman
+                    </label>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Ortga</button>
+                <button type="button" class="btn btn-danger" id="foodDeleteConfirmBtn" disabled>
+                    <i class="fas fa-trash me-2"></i>
+                    O'chirish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Yangi kategoriya qo'shish modal -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="addCategoryModalLabel">
+                    <i class="fas fa-tags me-2"></i>
+                    Yangi kategoriya qo'shish
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form>
+                    <div class="mb-3">
+                        <label for="categoryName" class="form-label">Kategoriya nomi</label>
+                        <input type="text" class="form-control" id="newCategoryName"
+                            placeholder="Kategoriya nomini kiriting">
+                    </div>
+                    <!-- <div class="mb-3">
+                        <label for="categoryIcon" class="form-label">Ikonka</label>
+                        <select class="form-select" id="categoryIcon">
+                            <option value="utensils">Oshxona (fas fa-utensils)</option>
+                            <option value="bread-slice">Non (fas fa-bread-slice)</option>
+                            <option value="pizza-slice">Pizza (fas fa-pizza-slice)</option>
+                            <option value="leaf">Yashil (fas fa-leaf)</option>
+                            <option value="glass-whiskey">Ichimlik (fas fa-glass-whiskey)</option>
+                            <option value="ice-cream">Shirinlik (fas fa-ice-cream)</option>
+                            <option value="fire">Grill (fas fa-fire)</option>
+                        </select>
+                    </div> -->
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-primary" onclick="addNewCategory()">Saqlash</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Kategoriya qo'shish modal -->
+<div class="modal fade" id="addCategoryModal" tabindex="-1" aria-labelledby="addCategoryModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="addCategoryModalLabel">
+                    <i class="fas fa-tags me-2"></i>
+                    Yangi kategoriya qo'shish
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addCategoryForm">
+                    <div class="mb-3">
+                        <label for="newCategoryName" class="form-label">
+                            <i class="fas fa-tag me-2"></i>Kategoriya nomi
+                        </label>
+                        <input type="text" class="form-control" id="newCategoryName"
+                            placeholder="Kategoriya nomini kiriting" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newCategoryIcon" class="form-label">
+                            <i class="fas fa-image me-2"></i>Ikonka
+                        </label>
+                        <select class="form-select" id="newCategoryIcon">
+                            <option value="utensils">Oshxona (fas fa-utensils)</option>
+                            <option value="bread-slice">Non (fas fa-bread-slice)</option>
+                            <option value="pizza-slice">Pizza (fas fa-pizza-slice)</option>
+                            <option value="leaf">Yashil (fas fa-leaf)</option>
+                            <option value="glass-whiskey">Ichimlik (fas fa-glass-whiskey)</option>
+                            <option value="ice-cream">Shirinlik (fas fa-ice-cream)</option>
+                            <option value="fire">Grill (fas fa-fire)</option>
+                            <option value="hamburger">Burger (fas fa-hamburger)</option>
+                            <option value="coffee">Kofe (fas fa-coffee)</option>
+                            <option value="wine-glass">Vino (fas fa-wine-glass)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="newCategoryDescription" class="form-label">
+                            <i class="fas fa-info-circle me-2"></i>Tavsif
+                        </label>
+                        <textarea class="form-control" id="newCategoryDescription" rows="3"
+                            placeholder="Kategoriya haqida qisqacha ma'lumot..."></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="newCategoryDefault">
+                            <label class="form-check-label" for="newCategoryDefault">
+                                <i class="fas fa-star me-2"></i>Standart kategoriya
+                            </label>
+                        </div>
+                        <div class="form-text">Standart kategoriyalar barcha kompaniyalar uchun mavjud bo'ladi</div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-primary" onclick="addNewCategory()">
+                    <i class="fas fa-plus me-2"></i>
+                    Qo'shish
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Kategoriya tahrirlash modal -->
+<div class="modal fade" id="editCategoryModal" tabindex="-1" aria-labelledby="editCategoryModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning text-white">
+                <h5 class="modal-title" id="editCategoryModalLabel">
+                    <i class="fas fa-edit me-2"></i>
+                    Kategoriyani tahrirlash
+                </h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"
+                    aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editCategoryForm">
+                    <input type="hidden" id="editCategoryId">
+                    <div class="mb-3">
+                        <label for="editCategoryName" class="form-label">
+                            <i class="fas fa-tag me-2"></i>Kategoriya nomi
+                        </label>
+                        <input type="text" class="form-control" id="editCategoryName"
+                            placeholder="Kategoriya nomini kiriting" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="editCategoryDescription" class="form-label">
+                            <i class="fas fa-info-circle me-2"></i>Tavsif
+                        </label>
+                        <textarea class="form-control" id="editCategoryDescription" rows="3"
+                            placeholder="Kategoriya haqida qisqacha ma'lumot..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger me-auto" onclick="deleteCategoryFromModal()">
+                    <i class="fas fa-trash me-2"></i>
+                    O'chirish
+                </button>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Bekor</button>
+                <button type="button" class="btn btn-warning" onclick="saveCategoryChanges()">
+                    <i class="fas fa-save me-2"></i>
+                    Saqlash
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="/assets/js/foods.js"></script>
+<script src="/assets/js/categories.js"></script>

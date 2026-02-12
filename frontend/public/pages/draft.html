@@ -1,0 +1,372 @@
+{% extends "base.html" %}
+
+{% block title %}Yangi buyurtma - Kitchen Management{% endblock %}
+
+{% block content %}
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/shopify-cartjs/1.1.0/cart.min.js"></script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/shopify-cartjs/1.1.0/rivets-cart.min.js"></script>
+<!-- Page Header -->
+<div class="page-header">
+    <input type="hidden" id="orderId" value="{{ order_id }}">
+    <input type="hidden" id="placeId" value="{{ place_id }}">
+    <div class="container-fluid px-4">
+        <div class="row align-items-center">
+            <div class="col">
+                <h1 class="page-title">
+                    <i class="fas fa-plus me-2"></i>
+                    Yangi buyurtma yaratish
+                </h1>
+                <p class="page-subtitle">
+                    Taomlarni tanlang va buyurtmani tayyorlang
+                </p>
+            </div>
+            <div class="col-auto">
+                <a href="/" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Orqaga qaytish
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid px-4">
+    <!-- Taom kategoriyalari (col-12) - tepada -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <!-- <div class="card-header bg-info text-white">
+                    <h6 class="mb-0">
+                        <i class="fas fa-tags me-2"></i>
+                        Taom kategoriyalari
+                    </h6>
+                </div> -->
+                <div class="card-body p-0">
+                    <div class="d-flex flex-wrap" x-data="{ categories: [] }" x-init="fetch('/api/categories/').then(res => res.json()).then(data => categories = data)">
+                        <a href="#" class="btn btn-outline-info m-1 active"  @click="setCategory('all')">
+                            <i class="fas fa-utensils me-2"></i>
+                            Barchasi
+                        </a>
+                        <template  x-for="category in categories" :key="category.id">
+                        <a href="#" class="btn btn-outline-info m-1" :data-category-id="category.id" @click="setCategory(category.id)">
+                            <i class="fas fa-bread-slice me-2"></i>
+                            <span x-text="category.name"></span>
+                        </a>
+                        </template>
+                        
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Chap tomonda - Cart (col-4) -->
+        <div class="col-lg-4 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-shopping-cart me-2"></i>
+                        Tanlangan taomlar
+                    </h5>
+                </div>
+                <div class="card-body p-0">
+                    <!-- Cart items -->
+                    <div id="cartItems" class="p-3">
+                        <!-- Cart item 1 -->
+                        <div class="cart-item border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">Lavash</h6>
+                                    <small class="text-muted">25,000 so'm</small>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <button class="btn btn-sm btn-outline-danger me-2" onclick="decreaseQuantity(1)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span class="quantity-display mx-2 fw-bold">2</span>
+                                    <button class="btn btn-sm btn-outline-success me-2" onclick="increaseQuantity(1)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="removeItem(1)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-end mt-2">
+                                <strong class="text-success">Jami: 50,000 so'm</strong>
+                            </div>
+                        </div>
+
+                        <!-- Cart item 2 -->
+                        <div class="cart-item border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">Burger</h6>
+                                    <small class="text-muted">30,000 so'm</small>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <button class="btn btn-sm btn-outline-danger me-2" onclick="decreaseQuantity(2)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span class="quantity-display mx-2 fw-bold">1</span>
+                                    <button class="btn btn-sm btn-outline-success me-2" onclick="increaseQuantity(2)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="removeItem(2)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-end mt-2">
+                                <strong class="text-success">Jami: 30,000 so'm</strong>
+                            </div>
+                        </div>
+
+                        <!-- Cart item 3 -->
+                        <div class="cart-item border-bottom pb-3 mb-3">
+                            <div class="d-flex justify-content-between align-items-start">
+                                <div class="flex-grow-1">
+                                    <h6 class="mb-1">Pizza</h6>
+                                    <small class="text-muted">45,000 so'm</small>
+                                </div>
+                                <div class="d-flex align-items-center">
+                                    <button class="btn btn-sm btn-outline-danger me-2" onclick="decreaseQuantity(3)">
+                                        <i class="fas fa-minus"></i>
+                                    </button>
+                                    <span class="quantity-display mx-2 fw-bold">1</span>
+                                    <button class="btn btn-sm btn-outline-success me-2" onclick="increaseQuantity(3)">
+                                        <i class="fas fa-plus"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="removeItem(3)">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="text-end mt-2">
+                                <strong class="text-success">Jami: 45,000 so'm</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart summary -->
+                    <div class="p-3 bg-light">
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Jami taomlar:</span>
+                            <strong>4 ta</strong>
+                        </div>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span>Xizmat to'lovi (10%):</span>
+                            <strong>12,500 so'm</strong>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-3">
+                            <span class="h5">Umumiy summa:</span>
+                            <strong class="h5 text-success">137,500 so'm</strong>
+                        </div>
+                        
+                        <!-- Tasdiqlash buttoni -->
+                        <button class="btn btn-success btn-lg w-100" onclick="confirmOrder()">
+                            <i class="fas fa-check me-2"></i>
+                            Buyurtmani tasdiqlash
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- O'ng tomonda - Taomlar (col-8) -->
+        <div class="col-lg-8 mb-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">
+                        <i class="fas fa-utensils me-2"></i>
+                        Taomlar ro'yxati
+                    </h5>
+                </div>
+                
+                <div class="card-body">
+                    <!-- Taomlar grid -->
+                    <div class="row g-3" x-data="{ foods: [] }" x-init="fetch('/api/foods/').then(res => res.json()).then(data => foods = data)">
+                        <template  x-for="food in foods" :key="food.id">
+                        <!-- Taom 1 -->
+                        <div class="col-md-6 col-lg-4 card-col" data-cart-add="12345678"  :data-categoryId="food.category_id">
+                            <div class="card h-100 product-card border" @click="addToCart(food.id, food.name, food.price)">
+                                <div class="card-body text-center p-3">
+                                    <div class="bg-success bg-gradient text-white rounded-circle d-inline-flex align-items-center
+                                     justify-content-center mb-3" style="width: 40px; height: 40px;">
+                                        <i class="fas fa-utensils "></i>
+                                    </div>
+                                    <h4 class="card-title mb-2" x-text="food.name"></h4>
+                                    <p class="text-muted small mb-2" x-text="food.description"></p>
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <span class="text-success fw-bold h5" x-text="formatPrice(food.price)"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        </template>
+
+                       
+                      
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.product-card {
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    border: 2px solid transparent;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    border-color: #007bff;
+}
+
+.cart-item {
+    transition: all 0.3s ease;
+}
+
+.cart-item:hover {
+    background-color: #f8f9fa;
+}
+
+.quantity-display {
+    min-width: 30px;
+    text-align: center;
+}
+
+.btn-outline-info {
+    border-radius: 20px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-info:hover {
+    transform: translateY(-1px);
+}
+
+.btn-outline-info.active {
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+    color: white;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+ function formatPrice(price) {
+        if (!price) return "0 so'm";
+        return price
+            .toString()
+            .replace(/\B(?=(\d{3})+(?!\d))/g, ",") + " so'm";
+    }
+
+
+    function setCategory(categoryId) {
+       const catdColls = document.querySelectorAll('.card-col');
+       
+       catdColls.forEach(col => {
+        if (categoryId === 'all' || col.getAttribute('data-categoryId') == categoryId) {
+            col.style.display = 'block';
+            } else {
+                col.style.display = 'none';
+            }
+       });
+       
+       
+    }
+// Cart funksiyalari
+let cart = {};
+
+// Taomni cart ga qo'shish
+function addToCart(productId, productName, price) {
+    if (cart[productId]) {
+        cart[productId].quantity += 1;
+    } else {
+        cart[productId] = {
+            name: productName,
+            price: price,
+            quantity: 1
+        };
+    }
+    
+    updateCartDisplay();
+    showNotification(`${productName} cart ga qo'shildi!`);
+}
+
+// Miqdorni kamaytirish
+function decreaseQuantity(productId) {
+    if (cart[productId] && cart[productId].quantity > 1) {
+        cart[productId].quantity -= 1;
+        updateCartDisplay();
+    }
+}
+
+// Miqdorni ko'paytirish
+function increaseQuantity(productId) {
+    if (cart[productId]) {
+        cart[productId].quantity += 1;
+        updateCartDisplay();
+    }
+}
+
+// Taomni cart dan olib tashlash
+function removeItem(productId) {
+    if (cart[productId]) {
+        delete cart[productId];
+        updateCartDisplay();
+        showNotification('Taom cart dan olib tashlandi!');
+    }
+}
+
+// Cart ni yangilash
+function updateCartDisplay() {
+    // Bu yerda cart display ni yangilash logikasi bo'ladi
+    console.log('Cart yangilandi:', cart);
+}
+
+// Buyurtmani tasdiqlash
+function confirmOrder() {
+    if (Object.keys(cart).length === 0) {
+        alert('Iltimos, avval taomlarni tanlang!');
+        return;
+    }
+    
+    const totalItems = Object.values(cart).reduce((sum, item) => sum + item.quantity, 0);
+    const totalAmount = Object.values(cart).reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    
+    if (confirm(`Buyurtmani tasdiqlashni xohlaysizmi?\n\nJami: ${totalItems} ta taom\nSumma: ${totalAmount.toLocaleString()} so'm`)) {
+        // Bu yerda buyurtma yuborish logikasi bo'ladi
+        alert('Buyurtma muvaffaqiyatli yuborildi!');
+        cart = {};
+        updateCartDisplay();
+    }
+}
+
+// Bildirish ko'rsatish
+function showNotification(message) {
+    // Oddiy alert, keyin toast notification ga o'zgartiriladi
+    console.log(message);
+}
+
+// Sahifa yuklanganda
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('New Order sahifasi yuklandi');
+});
+</script>
+{% endblock %}
